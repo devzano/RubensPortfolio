@@ -1,4 +1,4 @@
-import LogiqoIcon from "@/assets/CodingLogos/logiqo_icon.png";
+import LogiqoIcon from "@/assets/CodingLogos/logiqo_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("Logiqo", LogiqoIcon);

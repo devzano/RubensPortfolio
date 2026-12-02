@@ -1,4 +1,4 @@
-import StedaIcon from "@/assets/CodingLogos/steda_icon.png";
+import StedaIcon from "@/assets/CodingLogos/steda_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("Steda", StedaIcon);

@@ -1,4 +1,4 @@
-import RecipeRealmIcon from "@/assets/CodingLogos/reciperealm_icon.png";
+import RecipeRealmIcon from "@/assets/CodingLogos/reciperealm_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("RecipeRealm", RecipeRealmIcon);

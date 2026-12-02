@@ -1,4 +1,4 @@
-import ClipzoraIcon from "@/assets/CodingLogos/clipzora_icon.png";
+import ClipzoraIcon from "@/assets/CodingLogos/clipzora_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("Clipzora", ClipzoraIcon);

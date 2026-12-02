@@ -1,4 +1,4 @@
-import AutoArchiveIcon from "@/assets/CodingLogos/autoarchive_icon.png";
+import AutoArchiveIcon from "@/assets/CodingLogos/autoarchive_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("AutoArchive", AutoArchiveIcon);

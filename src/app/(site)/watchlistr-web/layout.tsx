@@ -1,4 +1,4 @@
-import WatchlistrIcon from "@/assets/CodingLogos/watchlistr_icon.png";
+import WatchlistrIcon from "@/assets/CodingLogos/watchlistr_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("Watchlistr Web", WatchlistrIcon);

@@ -1,4 +1,4 @@
-import OtakuHiveIcon from "@/assets/CodingLogos/otakuhive_icon.png";
+import OtakuHiveIcon from "@/assets/CodingLogos/otakuhive_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("OtakuHive", OtakuHiveIcon);

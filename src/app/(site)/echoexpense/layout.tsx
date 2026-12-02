@@ -1,4 +1,4 @@
-import EchoExpenseIcon from "@/assets/CodingLogos/echoexpense_icon.png";
+import EchoExpenseIcon from "@/assets/CodingLogos/echoexpense_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("EchoExpense", EchoExpenseIcon);

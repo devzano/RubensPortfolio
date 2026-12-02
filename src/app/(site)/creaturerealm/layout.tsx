@@ -1,4 +1,4 @@
-import CreatureRealmIcon from "@/assets/CodingLogos/creaturerealm_icon.png";
+import CreatureRealmIcon from "@/assets/CodingLogos/creaturerealm_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("CreatureRealm", CreatureRealmIcon);

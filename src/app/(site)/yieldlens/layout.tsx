@@ -1,4 +1,4 @@
-import YieldLensIcon from "@/assets/CodingLogos/yieldlens_icon.png";
+import YieldLensIcon from "@/assets/CodingLogos/yieldlens_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata("YieldLens", YieldLensIcon);

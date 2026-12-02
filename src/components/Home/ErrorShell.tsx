@@ -33,7 +33,7 @@ export default function ErrorShell({ title, message, showHome = true, children }
                 href="/"
                 className="home-link rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-100 shadow-lg shadow-black/20 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
               >
-                Back to home
+                Back To Home
               </Link>
             )}
             {children}

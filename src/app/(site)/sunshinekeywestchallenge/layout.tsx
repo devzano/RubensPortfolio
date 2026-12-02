@@ -1,4 +1,4 @@
-import SunshineKeyWestChallengeIcon from "@/assets/CodingLogos/sunshinekeywestchallenge_icon.png";
+import SunshineKeyWestChallengeIcon from "@/assets/CodingLogos/sunshinekeywestchallenge_favicon.png";
 import { createProjectMetadata } from "@/lib/projectMetadata";
 
 export const metadata = createProjectMetadata(

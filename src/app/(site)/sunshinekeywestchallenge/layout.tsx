@@ -1,5 +1,10 @@
-// app/(site)/sunshinekeywestchallenge/layout.tsx
-export const metadata = { title: "Sunshine Key West Challenge" };
+import SunshineKeyWestChallengeIcon from "@/assets/CodingLogos/sunshinekeywestchallenge_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata(
+  "Sunshine Key West Challenge",
+  SunshineKeyWestChallengeIcon,
+);
 
 export default function Layout({
   children,

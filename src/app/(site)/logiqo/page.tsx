@@ -161,6 +161,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS + Android"
+      heroScreenshots={[LogiqoHomeView_iOS, LogiqoHomeView_Android]}
+      subtle={<>A growing collection of logic, word, card, and strategy games built for quick sessions or daily play.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

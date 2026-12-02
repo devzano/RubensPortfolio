@@ -188,6 +188,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS"
+      heroScreenshots={[HomeView2, Details]}
+      subtle={<>Plan bills and paydays with a clear calendar, flexible reminders, and an organized financial timeline.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

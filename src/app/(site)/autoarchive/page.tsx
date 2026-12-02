@@ -113,6 +113,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS"
+      heroScreenshots={[HomeView, VehicleDetailsView]}
+      subtle={<>Your vehicle&apos;s digital logbook for service, fuel, trips, reminders, and important records.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

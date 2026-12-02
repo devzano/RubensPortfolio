@@ -1,5 +1,7 @@
-// app/(site)/watchlistr-mobile/layout.tsx
-export const metadata = { title: "Watchlistr Mobile" };
+import WatchlistrIcon from "@/assets/CodingLogos/watchlistr_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("Watchlistr Mobile", WatchlistrIcon);
 
 export default function Layout({
   children,

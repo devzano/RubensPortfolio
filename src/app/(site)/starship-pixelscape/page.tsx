@@ -170,6 +170,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS"
+      heroScreenshots={[MainMenuView, SpaceshipView]}
+      subtle={<>Pilot your ship through a fast arcade challenge filled with meteors, weapons, upgrades, and missions.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

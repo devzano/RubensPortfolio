@@ -1,5 +1,7 @@
-// app/(site)/manzanos-popshop/layout.tsx
-export const metadata = { title: "Manzanos PopShop" };
+import ManzanosPopShopIcon from "@/assets/CodingLogos/manzanos_popshop_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("Manzanos PopShop", ManzanosPopShopIcon);
 
 export default function Layout({
   children,

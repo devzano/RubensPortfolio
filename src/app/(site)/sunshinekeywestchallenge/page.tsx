@@ -103,6 +103,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS + Android"
+      heroScreenshots={[Home, Events]}
+      subtle={<>Join local challenges, discover events, and explore the Sunshine Key West community from your phone.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

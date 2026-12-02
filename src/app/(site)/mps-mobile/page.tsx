@@ -118,6 +118,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS + Android"
+      heroScreenshots={[ManzanosPopShopHomeTab, ManzanosPopShopPopsTab]}
+      subtle={<>Browse collectibles, manage orders, and shop Manzanos PopShop from your phone.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

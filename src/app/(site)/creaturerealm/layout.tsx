@@ -1,5 +1,7 @@
-// app/(site)/creaturerealm/layout.tsx
-export const metadata = { title: "CreatureRealm" };
+import CreatureRealmIcon from "@/assets/CodingLogos/creaturerealm_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("CreatureRealm", CreatureRealmIcon);
 
 export default function Layout({
   children,

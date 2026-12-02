@@ -1,5 +1,7 @@
-// app/(site)/otakuhive/layout.tsx
-export const metadata = { title: "OtakuHive" };
+import OtakuHiveIcon from "@/assets/CodingLogos/otakuhive_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("OtakuHive", OtakuHiveIcon);
 
 export default function Layout({
   children,

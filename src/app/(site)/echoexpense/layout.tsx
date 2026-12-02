@@ -1,5 +1,7 @@
-// app/(site)/echoexpense/layout.tsx
-export const metadata = { title: "EchoExpense" };
+import EchoExpenseIcon from "@/assets/CodingLogos/echoexpense_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("EchoExpense", EchoExpenseIcon);
 
 export default function Layout({
   children,

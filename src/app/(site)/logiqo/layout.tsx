@@ -1,5 +1,7 @@
-// app/(site)/logiqo/layout.tsx
-export const metadata = { title: "Logiqo" };
+import LogiqoIcon from "@/assets/CodingLogos/logiqo_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("Logiqo", LogiqoIcon);
 
 export default function Layout({
   children,

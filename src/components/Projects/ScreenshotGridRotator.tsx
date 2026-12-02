@@ -177,13 +177,22 @@ export default function ScreenshotGridRotator({
   }, [variant, mounted, maxSets]);
 
   if (deferUntilMounted && !mounted) {
+    const placeholderCount =
+      variant === "web" ? 1 : Math.max(1, cols.desktop ?? 4);
+    const placeholderColumns =
+      variant === "web"
+        ? "grid-cols-1"
+        : (cols.desktop ?? 4) <= 1
+          ? "grid-cols-1"
+          : (cols.desktop ?? 4) <= 2
+            ? "grid-cols-2"
+            : "grid-cols-4";
+
     return (
       <div
-        className={`mx-auto grid max-w-5xl gap-4 ${className} ${
-          variant === "web" ? "grid-cols-1" : "grid-cols-4"
-        }`}
+        className={`mx-auto grid max-w-5xl gap-4 ${className} ${placeholderColumns}`}
       >
-        {Array.from({ length: variant === "web" ? 1 : 4 }).map((_, i) => (
+        {Array.from({ length: placeholderCount }).map((_, i) => (
           <div
             key={i}
             style={{
@@ -273,13 +282,17 @@ export default function ScreenshotGridRotator({
   const renderGrid = (setIndex: number, layer: "active" | "previous") => {
     const startIndex = setIndex * imagesPerSet;
     const setImages = images.slice(startIndex, startIndex + imagesPerSet);
+    const gridColumnsClass =
+      imagesPerSet <= 1
+        ? "grid-cols-1"
+        : imagesPerSet <= 2
+          ? "grid-cols-2"
+          : "grid-cols-4";
 
     return (
       <div
         key={`${layer}-${setIndex}-${transitionKey}`}
-        className={`grid gap-4 ${
-          imagesPerSet === (cols.mobile ?? 2) ? "grid-cols-2" : "grid-cols-4"
-        } ${touchActionClass} ${layer === "active" ? activeStageClass : previousStageClass} ${
+        className={`grid gap-4 ${gridColumnsClass} ${touchActionClass} ${layer === "active" ? activeStageClass : previousStageClass} ${
           layer === "previous" ? "pointer-events-none absolute inset-0" : "relative"
         }`}
         style={{ animationDuration: `${transitionMs}ms` }}

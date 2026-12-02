@@ -45,6 +45,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS + Android"
+      heroScreenshots={[HomeView_iOS, HomeView_Android]}
+      subtle={<>Explore creatures, build collections, and browse game and national dexes on iOS and Android.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

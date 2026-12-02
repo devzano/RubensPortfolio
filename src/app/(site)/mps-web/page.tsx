@@ -29,6 +29,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="Web"
+      heroScreenshots={[MPSHomePage]}
+      subtle={<>A focused storefront for discovering collectibles, viewing product details, and managing purchases online.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

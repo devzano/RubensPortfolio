@@ -1,5 +1,7 @@
-// app/(site)/yieldlens/layout.tsx
-export const metadata = { title: "YieldLens" };
+import YieldLensIcon from "@/assets/CodingLogos/yieldlens_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("YieldLens", YieldLensIcon);
 
 export default function Layout({
   children,

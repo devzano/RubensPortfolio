@@ -1,5 +1,7 @@
-// app/(site)/steda/layout.tsx
-export const metadata = { title: "Steda" };
+import StedaIcon from "@/assets/CodingLogos/steda_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("Steda", StedaIcon);
 
 export default function Layout({
   children,

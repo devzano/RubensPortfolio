@@ -179,6 +179,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS"
+      heroScreenshots={[HomeView, NewHabitView]}
+      subtle={<>Track habits, counters, moods, and reminders through a personal progress dashboard.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

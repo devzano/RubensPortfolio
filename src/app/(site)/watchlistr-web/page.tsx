@@ -25,6 +25,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="Web"
+      heroScreenshots={[HomePage]}
+      subtle={<>Discover and organize movies and shows through a connected Watchlistr experience built for the web.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

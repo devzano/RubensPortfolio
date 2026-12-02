@@ -203,6 +203,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS"
+      heroScreenshots={[HomeView, DetailsView]}
+      subtle={<>Create, import, organize, and share recipes through a personal collection of digital cookbooks.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

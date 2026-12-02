@@ -23,6 +23,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS + macOS"
+      heroScreenshots={[HomeView_iOS]}
+      subtle={<>Capture, organize, and revisit the video clips that matter across iPhone and Mac.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

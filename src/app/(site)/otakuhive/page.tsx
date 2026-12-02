@@ -29,6 +29,10 @@ export default function Page({
 
   return (
     <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS"
+      heroScreenshots={[MangaDetailView, FullScreenReader]}
+      subtle={<>Discover manga, save your library, and read chapters in a focused full-screen experience.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}

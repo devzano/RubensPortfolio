@@ -1,5 +1,7 @@
-// app/(site)/reciperealm/layout.tsx
-export const metadata = { title: "RecipeRealm" };
+import RecipeRealmIcon from "@/assets/CodingLogos/reciperealm_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("RecipeRealm", RecipeRealmIcon);
 
 export default function Layout({
   children,

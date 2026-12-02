@@ -1,5 +1,7 @@
-// app/(site)/starship-pixelscape/layout.tsx
-export const metadata = { title: "Starship Pixelscape" };
+import StarshipPixelscapeIcon from "@/assets/CodingLogos/starship_pixelscape_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("Starship Pixelscape", StarshipPixelscapeIcon);
 
 export default function Layout({
   children,

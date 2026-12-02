@@ -1,14 +1,21 @@
-// app/(site)/watchlistr-mobile/page.tsx
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
+import { Download, X } from "lucide-react";
 import { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
 
-// Screenshots (iOS)
+// MARK: - Screenshots (iOS)
+
 import LoginViewiPhone from "@/components/Projects/Watchlistr-Mobile/Screenshots/login_iphone.png";
 import SignupViewiPhone from "@/components/Projects/Watchlistr-Mobile/Screenshots/signup_iphone.png";
 import ProfileTabViewiPhone from "@/components/Projects/Watchlistr-Mobile/Screenshots/profile_iphone.png";
@@ -23,7 +30,8 @@ import MovieWatchlistViewiPhone from "@/components/Projects/Watchlistr-Mobile/Sc
 import TVShowWatchlistViewiPhone from "@/components/Projects/Watchlistr-Mobile/Screenshots/tvshow-watchlist_iphone.png";
 import AboutDeveloperViewiPhone from "@/components/Projects/Watchlistr-Mobile/Screenshots/about-developer_iphone.png";
 
-// Screenshots (Android)
+// MARK: - Screenshots (Android)
+
 import LoginViewAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/login_android.png";
 import SignupViewAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/signup_android.png";
 import ProfileTabViewAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/profile_android.png";
@@ -35,6 +43,8 @@ import SearchAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/s
 import SearchGenreAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/search-genre_android.png";
 import MovieWatchlistViewAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/movie-watchlist_android.png";
 import TVShowWatchlistViewAndroid from "@/components/Projects/Watchlistr-Mobile/Screenshots/tvshow-watchlist_android.png";
+
+// MARK: - Version History
 
 const versionHistory = [
   {
@@ -107,7 +117,9 @@ const versionHistory = [
   {
     version: "1.1.1",
     title: "1.1.1 Update",
-    items: ["Layout enhancements for landscape mode and smaller badge images."],
+    items: [
+      "Layout enhancements for landscape mode and smaller badge images.",
+    ],
   },
   {
     version: "1.1",
@@ -195,6 +207,8 @@ const versionHistory = [
   },
 ];
 
+// MARK: - What's New Section
+
 function WhatsNewSection() {
   const [selectedVersion, setSelectedVersion] = useState(
     versionHistory[0].version,
@@ -202,41 +216,75 @@ function WhatsNewSection() {
 
   const selected = useMemo(
     () =>
-      versionHistory.find((item) => item.version === selectedVersion) ??
-      versionHistory[0],
+      versionHistory.find(
+        (item) => item.version === selectedVersion,
+      ) ?? versionHistory[0],
     [selectedVersion],
   );
 
+  const isLatestVersion =
+    selected.version === versionHistory[0].version;
+
   return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl shadow-black/20 backdrop-blur-md sm:p-6">
+      {/* Header */}
+
+      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-          <p className="text-sm text-slate-400">
-            View Watchlistr version history.
+          <h2 className="text-xl font-bold text-white">
+            What’s New
+          </h2>
+
+          <p className="mt-1 text-sm text-slate-400">
+            view Watchlistr version history
           </p>
         </div>
 
         <select
+          aria-label="Select Watchlistr version"
           value={selectedVersion}
-          onChange={(event) => setSelectedVersion(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
+          onChange={(event) =>
+            setSelectedVersion(event.target.value)
+          }
+          className="min-h-11 w-full cursor-pointer rounded-xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent) sm:w-auto"
         >
           {versionHistory.map((item) => (
-            <option key={item.version} value={item.version}>
+            <option
+              key={item.version}
+              value={item.version}
+            >
               Version {item.version}
             </option>
           ))}
         </select>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-        <h4 className="mb-3 text-lg font-bold text-white">{selected.title}</h4>
+      {/* Release Notes */}
 
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
+      <div
+        key={selected.version}
+        className="rounded-xl border border-white/10 bg-black/30 p-5"
+      >
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <h3 className="text-lg font-bold text-white">
+            {selected.title}
+          </h3>
+
+          {isLatestVersion && (
+            <span className="rounded-full bg-(--accent-soft) px-2.5 py-1 text-xs font-semibold text-(--accent-light)">
+              Latest
+            </span>
+          )}
+        </div>
+
+        <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
           {selected.items.map((item) => (
-            <li key={item} className="flex gap-2">
+            <li
+              key={item}
+              className="flex items-start gap-3"
+            >
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
+
               <span>{item}</span>
             </li>
           ))}
@@ -246,10 +294,15 @@ function WhatsNewSection() {
   );
 }
 
+// MARK: - Download Paths
+
 const WATCHLISTR_IPA_PATH =
   "https://github.com/devzano/RubensPortfolio/releases/download/watchlistr-ios-ipa/Watchlistr.ipa";
+
 const WATCHLISTR_APK_PATH =
   "https://github.com/devzano/RubensPortfolio/releases/download/watchlistr-android-apk/Watchlistr.apk";
+
+// MARK: - Modal Theme
 
 const watchlistrModalAccentVars = {
   "--accent": "#2EA0FF",
@@ -258,6 +311,8 @@ const watchlistrModalAccentVars = {
   "--accent-softer": "rgba(46, 160, 255, 0.50)",
   "--accent-verysoft": "rgba(46, 160, 255, 0.08)",
 } as React.CSSProperties;
+
+// MARK: - Installation Instructions
 
 const sideloadSteps = [
   {
@@ -297,47 +352,102 @@ const apkInstallSteps = [
   },
 ];
 
+// MARK: - Installation Modal Configuration
+
+type InstallPlatform = "ipa" | "apk";
+
+const installConfigurations = {
+  ipa: {
+    title: "Watchlistr IPA",
+    subtitle: "Install with your preferred iOS sideloading tool.",
+    steps: sideloadSteps,
+    notice:
+      "Free Apple ID installs may need to be refreshed periodically.",
+    downloadPath: WATCHLISTR_IPA_PATH,
+    downloadLabel: "Download IPA",
+  },
+  apk: {
+    title: "Watchlistr APK",
+    subtitle: "Install Watchlistr directly on your Android device.",
+    steps: apkInstallSteps,
+    notice:
+      "Android may display a security warning because the APK is being installed outside of Google Play. Only install APK files from sources you trust.",
+    downloadPath: WATCHLISTR_APK_PATH,
+    downloadLabel: "Download APK",
+  },
+};
+
+// MARK: - Screenshots
+
+const screenshots = [
+  // iOS
+
+  LoginViewiPhone,
+  SignupViewiPhone,
+  ProfileTabViewiPhone,
+  ProfileTabView2iPhone,
+  NotificationsView2iPhone,
+  MovieTabViewiPhone,
+  MovieTrendingViewiPhone,
+  MovieDetailsViewiPhone,
+  TVShowTabViewiPhone,
+  TVShowDetailsViewiPhone,
+  MovieWatchlistViewiPhone,
+  TVShowWatchlistViewiPhone,
+  AboutDeveloperViewiPhone,
+
+  // Android
+
+  LoginViewAndroid,
+  SignupViewAndroid,
+  ProfileTabViewAndroid,
+  MovieTabViewAndroid,
+  MovieDetailsViewAndroid,
+  TVShowTabViewAndroid,
+  TVShowDetailsViewAndroid,
+  SearchAndroid,
+  SearchGenreAndroid,
+  MovieWatchlistViewAndroid,
+  TVShowWatchlistViewAndroid,
+];
+
+// MARK: - Watchlistr Project Page
+
 export default function Page({
   showArrows = false,
   nextSlide,
   prevSlide,
 }: SlideNavProps) {
   const router = useRouter();
-  const [isIpaModalOpen, setIsIpaModalOpen] = useState(false);
-  const [isApkModalOpen, setIsApkModalOpen] = useState(false);
 
-  const screenshots = [
-    // iOS
-    LoginViewiPhone,
-    SignupViewiPhone,
-    ProfileTabViewiPhone,
-    ProfileTabView2iPhone,
-    NotificationsView2iPhone,
-    MovieTabViewiPhone,
-    MovieTrendingViewiPhone,
-    MovieDetailsViewiPhone,
-    TVShowTabViewiPhone,
-    TVShowDetailsViewiPhone,
-    MovieWatchlistViewiPhone,
-    TVShowWatchlistViewiPhone,
-    AboutDeveloperViewiPhone,
-    // Android
-    LoginViewAndroid,
-    SignupViewAndroid,
-    ProfileTabViewAndroid,
-    MovieTabViewAndroid,
-    MovieDetailsViewAndroid,
-    TVShowTabViewAndroid,
-    TVShowDetailsViewAndroid,
-    SearchAndroid,
-    SearchGenreAndroid,
-    MovieWatchlistViewAndroid,
-    TVShowWatchlistViewAndroid,
-  ];
+  const [installPlatform, setInstallPlatform] =
+    useState<InstallPlatform | null>(null);
+
+  const closeInstallModal = useCallback(() => {
+    setInstallPlatform(null);
+  }, []);
 
   return (
     <>
       <ProjectPage
+        layoutVariant="showcase"
+        heroActionCount={3}
+        platformLabel="iOS + Android"
+        showcasePreviewTitle="Your entertainment, organized"
+        showcasePreviewDescription="Movies, shows, reminders, and watchlists."
+        secondaryActionTitle="More Ways To Install"
+        secondaryActionDescription={
+          <>
+            choose a beta build or install <b>Watchlistr</b> directly on your device
+          </>
+        }
+        galleryDescription="swipe through the iOS and Android experience"
+        featuresDescription="discovery, tracking, reminders, and personalization in one app"
+        projectDetailsDescription="built with native and cross-platform technologies for iOS and Android"
+        heroScreenshots={[
+          MovieTabViewiPhone,
+          MovieDetailsViewiPhone,
+        ]}
         showArrows={showArrows}
         nextSlide={nextSlide}
         prevSlide={prevSlide}
@@ -347,15 +457,22 @@ export default function Page({
         icon={AppImages.watchlistr}
         iconAlt="Watchlistr app icon"
         subtle={
-          <>Download Watchlistr directly with the iOS IPA or Android APK.</>
+          <>
+            Discover, track, and remember the movies and shows
+            you care about across iPhone and Android.
+          </>
         }
         screenshots={screenshots}
         screenshotProps={{
           variant: "app",
           aspect: "9/19",
-          cols: { mobile: 2, desktop: 4 },
+          cols: {
+            mobile: 2,
+            desktop: 4,
+          },
           deferUntilMounted: true,
-          sizes: "(max-width: 768px) 45vw, (max-width: 1024px) 25vw, 240px",
+          sizes:
+            "(max-width: 768px) 45vw, (max-width: 1024px) 25vw, 240px",
         }}
         actions={({ openFeedback }) => [
           {
@@ -369,89 +486,113 @@ export default function Page({
             variant: "secondary",
           },
           {
+            label: "Send Feedback",
+            onClick: openFeedback,
+            variant: "secondary",
+          },
+          {
             label: "TestFlight",
             href: "https://testflight.apple.com/join/5fAq7d4d",
             variant: "accent",
           },
           {
             label: "iOS IPA",
-            onClick: () => setIsIpaModalOpen(true),
+            onClick: () => setInstallPlatform("ipa"),
             variant: "accent",
           },
           {
             label: "Android APK",
-            onClick: () => setIsApkModalOpen(true),
+            onClick: () => setInstallPlatform("apk"),
             variant: "accent",
-          },
-          {
-            label: "Send Feedback",
-            onClick: openFeedback,
-            variant: "secondary",
           },
         ]}
         description={
-          <div className="space-y-4 leading-relaxed">
-            <p>
-              <strong>
-                Discover and track your favorite movies and shows with{" "}
-                <span className="text-var(--accent)">Watchlistr</span>
-              </strong>{" "}
-              — your personalized hub for keeping up with the latest releases,
-              hidden gems, and timeless classics. With an intuitive design,
-              powerful search tools, and smart watchlist management, Watchlistr
-              makes it effortless to stay on top of your entertainment journey.
-            </p>
-
-            <WhatsNewSection />
-          </div>
+          <p className="leading-relaxed">
+            <strong>
+              Discover and track your favorite movies and shows
+              with{" "}
+              <span className="text-(--accent)">
+                Watchlistr
+              </span>
+            </strong>{" "}
+            — your personalized hub for keeping up with the latest
+            releases, hidden gems, and timeless classics. With an
+            intuitive design, powerful search tools, and smart
+            watchlist management, Watchlistr makes it effortless
+            to stay on top of your entertainment journey.
+          </p>
         }
+        whatsNew={<WhatsNewSection />}
         featureTitle="Features"
         features={[
           <>
-            <strong className="text-slate-100">Browse &amp; Discover:</strong>{" "}
-            Explore the latest blockbusters, classic films, and binge-worthy
-            series. Enjoy curated lists, streaming service breakdowns, and
-            dedicated TV show sections highlighting what’s airing today and
-            tomorrow. Sort your content your way with flexible sorting options.
+            <strong className="text-slate-100">
+              Browse &amp; Discover:
+            </strong>{" "}
+            Explore the latest blockbusters, classic films, and
+            binge-worthy series. Enjoy curated lists, streaming
+            service breakdowns, and dedicated TV show sections
+            highlighting what’s airing today and tomorrow. Sort
+            your content your way with flexible sorting options.
           </>,
           <>
-            <strong className="text-slate-100">Smart Search:</strong> Quickly
-            find movies, shows, actors, or genres with a powerful search feature
-            — complete with search history for fast access. View collections
-            when available for movies and preview genre-based media selections.
+            <strong className="text-slate-100">
+              Smart Search:
+            </strong>{" "}
+            Quickly find movies, shows, actors, or genres with a
+            powerful search feature — complete with search history
+            for fast access. View collections when available for
+            movies and preview genre-based media selections.
           </>,
           <>
-            <strong className="text-slate-100">Detailed Media Info:</strong> Tap
-            into rich details for any title — from episode counts to streaming
-            availability. Jump directly into streaming apps (if installed) or
-            view details on TMDB. Easily explore collections, discover related
-            media through cast connections, and enjoy smart suggestions.
+            <strong className="text-slate-100">
+              Detailed Media Info:
+            </strong>{" "}
+            Tap into rich details for any title — from episode
+            counts to streaming availability. Jump directly into
+            streaming apps (if installed) or view details on
+            TMDB. Easily explore collections, discover related
+            media through cast connections, and enjoy smart
+            suggestions.
           </>,
           <>
-            <strong className="text-slate-100">Share Your Favorites:</strong>{" "}
-            Share media directly from its detail page. The recipient is taken
-            straight to the media’s page within the app for seamless sharing and
-            discovery.
+            <strong className="text-slate-100">
+              Share Your Favorites:
+            </strong>{" "}
+            Share media directly from its detail page. The
+            recipient is taken straight to the media’s page within
+            the app for seamless sharing and discovery.
           </>,
           <>
-            <strong className="text-slate-100">Custom Notifications:</strong>{" "}
-            Stay in the loop with reminders for new releases, upcoming episodes,
-            or rewatch plans — all delivered with a unique notification sound.
+            <strong className="text-slate-100">
+              Custom Notifications:
+            </strong>{" "}
+            Stay in the loop with reminders for new releases,
+            upcoming episodes, or rewatch plans — all delivered
+            with a unique notification sound.
           </>,
           <>
-            <strong className="text-slate-100">Manage Your Watchlist:</strong>{" "}
-            Mark movies or individual episodes as “watched,” long-press to set
-            reminders or toggle statuses, auto “New Episode” badges, sort by
-            status/alpha/added date, and organize into folders.
+            <strong className="text-slate-100">
+              Manage Your Watchlist:
+            </strong>{" "}
+            Mark movies or individual episodes as “watched,”
+            long-press to set reminders or toggle statuses, auto
+            “New Episode” badges, sort by status/alpha/added date,
+            and organize into folders.
           </>,
           <>
-            <strong className="text-slate-100">Personalized Profile:</strong>{" "}
-            Customize photo, text colors, light/dark mode, see counts &amp;
-            notifications, choose default launch tab.
+            <strong className="text-slate-100">
+              Personalized Profile:
+            </strong>{" "}
+            Customize photo, text colors, light/dark mode, see
+            counts &amp; notifications, choose default launch tab.
           </>,
           <>
-            <strong className="text-slate-100">Secure Sign-In:</strong>{" "}
-            Apple/Google auth with Firebase; try as a guest via a temp user.
+            <strong className="text-slate-100">
+              Secure Sign-In:
+            </strong>{" "}
+            Apple/Google auth with Firebase; try as a guest via a
+            temp user.
           </>,
         ]}
         builtWith={[
@@ -470,7 +611,11 @@ export default function Page({
             alt: "SwiftUI",
             href: "https://developer.apple.com/xcode/swiftui/",
           },
-          { src: AppImages.expo, alt: "Expo", href: "https://docs.expo.dev/" },
+          {
+            src: AppImages.expo,
+            alt: "Expo",
+            href: "https://docs.expo.dev/",
+          },
           {
             src: AppImages.firebase,
             alt: "Firebase",
@@ -479,51 +624,62 @@ export default function Page({
           {
             src: AppImages.termsConditions,
             alt: "Terms",
-            onClick: () => router.push("/watchlistr-mobile/terms"),
+            onClick: () =>
+              router.push("/watchlistr-mobile/terms"),
           },
           {
             src: AppImages.privacyPolicy,
             alt: "Privacy",
-            onClick: () => router.push("/watchlistr-mobile/privacy"),
+            onClick: () =>
+              router.push("/watchlistr-mobile/privacy"),
           },
         ]}
       />
 
-      <IpaInstallModal
-        isOpen={isIpaModalOpen}
-        onClose={() => setIsIpaModalOpen(false)}
-      />
-
-      <ApkInstallModal
-        isOpen={isApkModalOpen}
-        onClose={() => setIsApkModalOpen(false)}
+      <InstallModal
+        platform={installPlatform}
+        onClose={closeInstallModal}
       />
     </>
   );
 }
 
-function IpaInstallModal({
-  isOpen,
+// MARK: - Reusable Installation Modal
+
+function InstallModal({
+  platform,
   onClose,
 }: {
-  isOpen: boolean;
+  platform: InstallPlatform | null;
   onClose: () => void;
 }) {
-  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
-    null,
-  );
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const [portalContainer, setPortalContainer] =
+    useState<HTMLElement | null>(null);
+
+  const closeButtonRef =
+    useRef<HTMLButtonElement | null>(null);
+
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  const previousFocusRef =
+    useRef<HTMLElement | null>(null);
+
+  const isOpen = platform !== null;
 
   useEffect(() => {
-    setPortalContainer(document.getElementById("modal-root") ?? document.body);
+    setPortalContainer(
+      document.getElementById("modal-root") ?? document.body,
+    );
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !portalContainer) return;
 
-    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    previousFocusRef.current =
+      document.activeElement as HTMLElement | null;
+
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
 
     const focusHandle = window.requestAnimationFrame(() => {
@@ -534,6 +690,41 @@ function IpaInstallModal({
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+        return;
+      }
+
+      // Keep keyboard focus inside the modal.
+
+      if (event.key === "Tab") {
+        const focusableElements =
+          dialogRef.current?.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          );
+
+        if (!focusableElements?.length) return;
+
+        const firstElement = focusableElements[0];
+
+        const lastElement =
+          focusableElements[focusableElements.length - 1];
+
+        const activeElement = document.activeElement;
+
+        if (
+          event.shiftKey &&
+          (activeElement === firstElement ||
+            !dialogRef.current?.contains(activeElement))
+        ) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (
+          !event.shiftKey &&
+          (activeElement === lastElement ||
+            !dialogRef.current?.contains(activeElement))
+        ) {
+          event.preventDefault();
+          firstElement.focus();
+        }
       }
     };
 
@@ -541,146 +732,32 @@ function IpaInstallModal({
 
     return () => {
       window.cancelAnimationFrame(focusHandle);
-      document.removeEventListener("keydown", handleKeyDown);
+
+      document.removeEventListener(
+        "keydown",
+        handleKeyDown,
+      );
+
       document.body.style.overflow = previousOverflow;
+
       previousFocusRef.current?.focus?.();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, portalContainer]);
 
-  if (!isOpen || !portalContainer) return null;
+  if (!platform || !portalContainer) {
+    return null;
+  }
+
+  const configuration = installConfigurations[platform];
+
+  const titleId = `watchlistr-${platform}-title`;
 
   return createPortal(
     <div
       className="fixed inset-0 z-10000 flex items-center justify-center overflow-y-auto bg-black/90 px-4 py-6 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="watchlistr-ipa-title"
-      style={watchlistrModalAccentVars}
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div className="relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 text-slate-100 shadow-2xl shadow-black/50 ring-1 ring-white/10">
-        <button
-          ref={closeButtonRef}
-          type="button"
-          onClick={onClose}
-          className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-2xl leading-none text-slate-200 transition hover:scale-105 hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-var(--accent)"
-          aria-label="Close IPA install instructions"
-        >
-          &times;
-        </button>
-
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-6 sm:px-7 sm:pt-7">
-          <div className="pr-11">
-            <h2
-              id="watchlistr-ipa-title"
-              className="text-2xl font-semibold tracking-tight text-var(--accent-light) sm:text-3xl"
-            >
-              Watchlistr IPA
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-300 sm:text-base">
-              Install with your preferred iOS sideloading tool.
-            </p>
-          </div>
-
-          <div className="mt-6 space-y-3">
-            {sideloadSteps.map((step, index) => (
-              <div
-                key={step.title}
-                className="rounded-xl border border-white/10 bg-white/6 p-4"
-              >
-                <div className="flex gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-var(--accent-soft) text-sm font-semibold text-var(--accent-light) ring-1 ring-var(--accent-softer)">
-                    {index + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-300">
-                      {step.body}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-5 rounded-xl border border-var(--accent-soft) bg-var(--accent-verysoft) p-4 text-sm leading-6 text-slate-300">
-            Free Apple ID installs may need to be refreshed periodically.
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 bg-slate-950/95 px-5 py-4 sm:px-7">
-          <a
-            href={WATCHLISTR_IPA_PATH}
-            download
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-linear-to-br from-var(--accent-light) to-var(--accent) px-5 text-sm font-semibold text-white shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-var(--accent-light)"
-          >
-            Download IPA
-          </a>
-        </div>
-      </div>
-    </div>,
-    portalContainer,
-  );
-}
-
-function ApkInstallModal({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
-    null,
-  );
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    setPortalContainer(document.getElementById("modal-root") ?? document.body);
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    previousFocusRef.current = document.activeElement as HTMLElement | null;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const focusHandle = window.requestAnimationFrame(() => {
-      closeButtonRef.current?.focus();
-    });
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.cancelAnimationFrame(focusHandle);
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previousFocusRef.current?.focus?.();
-    };
-  }, [isOpen, onClose]);
-
-  if (!isOpen || !portalContainer) return null;
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-10000 flex items-center justify-center overflow-y-auto bg-black/90 px-4 py-6 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="watchlistr-apk-title"
+      aria-labelledby={titleId}
       style={watchlistrModalAccentVars}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
@@ -688,39 +765,50 @@ function ApkInstallModal({
         }
       }}
     >
-      <div className="relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 text-slate-100 shadow-2xl shadow-black/50 ring-1 ring-white/10">
+      <div
+        ref={dialogRef}
+        className="relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 text-slate-100 shadow-2xl shadow-black/50 ring-1 ring-white/10"
+      >
+        {/* Close Button */}
+
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-2xl leading-none text-slate-200 transition hover:scale-105 hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-var(--accent)"
-          aria-label="Close APK install instructions"
+          className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-slate-200 transition hover:scale-105 hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent)"
+          aria-label={`Close ${platform.toUpperCase()} install instructions`}
         >
-          &times;
+          <X size={20} aria-hidden="true" />
         </button>
 
+        {/* Scrollable Content */}
+
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-6 sm:px-7 sm:pt-7">
+          {/* Header */}
+
           <div className="pr-11">
             <h2
-              id="watchlistr-apk-title"
-              className="text-2xl font-semibold tracking-tight text-var(--accent-light) sm:text-3xl"
+              id={titleId}
+              className="text-2xl font-semibold tracking-tight text-(--accent-light) sm:text-3xl"
             >
-              Watchlistr APK
+              {configuration.title}
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-slate-300 sm:text-base">
-              Install Watchlistr directly on your Android device.
+              {configuration.subtitle}
             </p>
           </div>
 
+          {/* Installation Steps */}
+
           <div className="mt-6 space-y-3">
-            {apkInstallSteps.map((step, index) => (
+            {configuration.steps.map((step, index) => (
               <div
                 key={step.title}
                 className="rounded-xl border border-white/10 bg-white/6 p-4"
               >
                 <div className="flex gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-var(--accent-soft) text-sm font-semibold text-var(--accent-light) ring-1 ring-var(--accent-softer)">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-(--accent-soft) text-sm font-semibold text-(--accent-light) ring-1 ring-(--accent-softer)">
                     {index + 1}
                   </div>
 
@@ -738,20 +826,24 @@ function ApkInstallModal({
             ))}
           </div>
 
-          <div className="mt-5 rounded-xl border border-var(--accent-soft) bg-var(--accent-verysoft) p-4 text-sm leading-6 text-slate-300">
-            Android may display a security warning because the APK is being
-            installed outside of Google Play. Only install APK files from
-            sources you trust.
+          {/* Installation Notice */}
+
+          <div className="mt-5 rounded-xl border border-(--accent-soft) bg-(--accent-verysoft) p-4 text-sm leading-6 text-slate-300">
+            {configuration.notice}
           </div>
         </div>
 
+        {/* Download Footer */}
+
         <div className="border-t border-white/10 bg-slate-950/95 px-5 py-4 sm:px-7">
           <a
-            href={WATCHLISTR_APK_PATH}
+            href={configuration.downloadPath}
             download
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-linear-to-br from-var(--accent-light) to-var(--accent) px-5 text-sm font-semibold text-white shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-var(--accent-light)"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-linear-to-br from-(--accent-light) to-(--accent) px-5 text-sm font-semibold text-white shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-light)"
           >
-            Download APK
+            <Download size={18} aria-hidden="true" />
+
+            {configuration.downloadLabel}
           </a>
         </div>
       </div>

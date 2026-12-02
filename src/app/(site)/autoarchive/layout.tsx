@@ -1,5 +1,7 @@
-// app/(site)/autoarchive/layout.tsx
-export const metadata = { title: "AutoArchive" };
+import AutoArchiveIcon from "@/assets/CodingLogos/autoarchive_icon.png";
+import { createProjectMetadata } from "@/lib/projectMetadata";
+
+export const metadata = createProjectMetadata("AutoArchive", AutoArchiveIcon);
 
 export default function Layout({
   children,

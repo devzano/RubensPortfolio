@@ -32,7 +32,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS"
       heroScreenshots={[MangaDetailView, FullScreenReader]}
-      subtle={<>Discover manga, save your library, and read chapters in a focused full-screen experience.</>}
+      showcasePreviewTitle="Your Next Chapter Awaits"
+      showcasePreviewDescription="explore new manga and pick up where you left off"
+      subtle={
+        <>
+          Discover manga, save your library, and read chapters in a focused
+          full-screen experience.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -50,47 +57,70 @@ export default function Page({
         sizes: "(max-width: 768px) 45vw, (max-width: 1024px) 25vw, 240px",
       }}
       actions={({ openFeedback }) => [
-        { label: "TestFlight", href: "https://testflight.apple.com/join/sRsqfd9y", variant: "accent" },
+        {
+          label: "TestFlight",
+          href: "https://testflight.apple.com/join/sRsqfd9y",
+          variant: "accent",
+        },
         { label: "Send Feedback", onClick: openFeedback, variant: "secondary" },
       ]}
       description={
         <p className="leading-relaxed">
-          <strong>
-            Discover a world of manga with <span className="text-var(--accent)">OtakuHive</span>
-          </strong>{" "}
-          — a sleek, powerful reader that connects directly to MangaDex for a massive,
+          Discover a world of manga with{" "}
+          <strong className="text-(--accent)">OtakuHive</strong> — a sleek,
+          powerful reader that connects directly to MangaDex for a massive,
           always-fresh catalog.
         </p>
       }
       featureTitle="Features"
       features={[
         <>
-          <strong className="text-slate-100">Powered by MangaDex:</strong> Real-time
-          access to a huge library.
+          <strong className="text-slate-100">Powered by MangaDex:</strong>{" "}
+          Real-time access to a huge library.
         </>,
         <>
-          <strong className="text-slate-100">Random &amp; Latest:</strong> Discover
-          surprises or jump into the newest drops.
+          <strong className="text-slate-100">Random &amp; Latest:</strong>{" "}
+          Discover surprises or jump into the newest drops.
         </>,
         <>
-          <strong className="text-slate-100">Smart Search:</strong> Quickly find any title
-          by name.
+          <strong className="text-slate-100">Smart Search:</strong> Quickly find
+          any title by name.
         </>,
         <>
-          <strong className="text-slate-100">Saved Manga:</strong> Bookmark favorites for
-          instant access.
+          <strong className="text-slate-100">Saved Manga:</strong> Bookmark
+          favorites for instant access.
         </>,
         <>
-          <strong className="text-slate-100">Reading Progress:</strong> Bookmarks remember
-          your exact page and auto-scroll on reopen.
+          <strong className="text-slate-100">Reading Progress:</strong>{" "}
+          Bookmarks remember your exact page and auto-scroll on reopen.
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
-        { src: AppImages.xcode, alt: "Xcode", href: "https://developer.apple.com/xcode/" },
-        { src: AppImages.swiftui, alt: "SwiftUI", href: "https://developer.apple.com/xcode/swiftui/" },
-        { src: AppImages.termsConditions, alt: "Terms", onClick: () => router.push("/otakuhive/terms") },
-        { src: AppImages.privacyPolicy, alt: "Privacy", onClick: () => router.push("/otakuhive/privacy") },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
+        {
+          src: AppImages.xcode,
+          alt: "Xcode",
+          href: "https://developer.apple.com/xcode/",
+        },
+        {
+          src: AppImages.swiftui,
+          alt: "SwiftUI",
+          href: "https://developer.apple.com/xcode/swiftui/",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/otakuhive/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/otakuhive/privacy"),
+        },
       ]}
     />
   );

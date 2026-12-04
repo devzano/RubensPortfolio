@@ -1,11 +1,12 @@
 // src/app/(site)/autoarchive/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import OnboardingView from "@/components/Projects/AutoArchive/Screenshots/AutoArchive_OnboardingView.png";
@@ -49,48 +50,7 @@ const versionHistory = [
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(versionHistory[0].version);
-
-  const selected = useMemo(
-    () => versionHistory.find((item) => item.version === selectedVersion) ?? versionHistory[0],
-    [selectedVersion]
-  );
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-          <p className="text-sm text-slate-400">View AutoArchive version history.</p>
-        </div>
-
-        <select
-          value={selectedVersion}
-          onChange={(event) => setSelectedVersion(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-        >
-          {versionHistory.map((item) => (
-            <option key={item.version} value={item.version}>
-              Version {item.version}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-        <h4 className="mb-3 text-lg font-bold text-white">{selected.title}</h4>
-
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -116,7 +76,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS"
       heroScreenshots={[HomeView, VehicleDetailsView]}
-      subtle={<>Your vehicle&apos;s digital logbook for service, fuel, trips, reminders, and important records.</>}
+      showcasePreviewTitle="Your Garage, Digitized"
+      showcasePreviewDescription="manage vehicles, service history, and essential documents"
+      subtle={
+        <>
+          Your vehicle&apos;s digital logbook for service, fuel, trips,
+          reminders, and important records.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -148,83 +115,108 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p>
-            <strong>
-              <span className="text-(--accent)">AutoArchive</span>: Your Vehicle’s Digital Logbook
-            </strong>
+            <strong className="text-(--accent)">AutoArchive</strong>: Your
+            Vehicle’s Digital Logbook
           </p>
 
           <p>
-            Stay in control of your vehicle with AutoArchive, the all-in-one app for
-            service records, fuel logs, trip tracking, reminders, documents, and
-            important vehicle details. Whether you track one car or manage a small
-            fleet, AutoArchive keeps everything organized, searchable, and easy to
-            review.
+            Stay in control of your vehicle with{" "}
+            <strong className="text-(--accent)">AutoArchive</strong>, the
+            all-in-one app for service records, fuel logs, trip tracking,
+            reminders, documents, and important vehicle details. Whether you
+            track one car or manage a small fleet,{" "}
+            <strong className="text-(--accent)">AutoArchive</strong> keeps
+            everything organized, searchable, and easy to review.
           </p>
 
           <p>
-            From oil changes and tire rotations to fuel receipts, nearby fuel prices,
-            trip drafts, part numbers, and renewal dates, AutoArchive helps you keep a
-            complete digital history for every vehicle in one place.
+            From oil changes and tire rotations to fuel receipts, nearby fuel
+            prices, trip drafts, part numbers, and renewal dates,{" "}
+            <strong className="text-(--accent)">AutoArchive</strong> helps you
+            keep a complete digital history for every vehicle in one place.
           </p>
 
           <p>
-            AutoArchive helps replace scattered notes, paper receipts, and glovebox
-            clutter with one organized digital record for your vehicle.
+            <strong className="text-(--accent)">AutoArchive</strong> helps
+            replace scattered notes, paper receipts, and glovebox clutter with
+            one organized digital record for your vehicle.
           </p>
 
           <WhatsNewSection />
         </div>
       }
-      featureTitle="Key Features"
+      featureTitle="Features"
       features={[
         <>
-          Create detailed vehicle profiles with VIN lookup to quickly populate make,
+          <strong className="text-slate-100">Vehicle Profiles:</strong> Create
+          detailed vehicle profiles with VIN lookup to quickly populate make,
           model, and year.
         </>,
         <>
-          Log service records with cost, mileage, notes, and multiple photo
+          <strong className="text-slate-100">Service History:</strong> Log
+          service records with cost, mileage, notes, and multiple photo
           attachments.
         </>,
-        <>Track fuel fill-ups, fuel costs, mileage, and receipt details.</>,
         <>
-          Import and scan fuel receipts with OCR to automatically pull useful fuel log
-          information.
-        </>,
-        <>Discover nearby fuel and EV charging stations on the map.</>,
-        <>
-          View station details, report fuel prices, and help keep community pricing up
-          to date.
+          <strong className="text-slate-100">Fuel Tracking:</strong> Track fuel
+          fill-ups, fuel costs, mileage, and receipt details.
         </>,
         <>
-          Track trips automatically or manually, review trip drafts, and keep trip
-          history organized.
+          <strong className="text-slate-100">Smart Receipt Scanning:</strong>{" "}
+          Import and scan fuel receipts with OCR to automatically extract useful
+          fuel log information.
         </>,
         <>
-          Save Home, Work, and other places to support smarter trip prompts and tracking
-          flows.
+          <strong className="text-slate-100">
+            Nearby Fuel &amp; EV Charging:
+          </strong>{" "}
+          Discover nearby fuel and EV charging stations on an interactive map.
         </>,
         <>
-          Monitor registration, insurance, inspection, oil life, fluid levels, tire
-          pressure, battery age, brake condition, and fuel economy.
+          <strong className="text-slate-100">Community Fuel Prices:</strong>{" "}
+          View station details, report fuel prices, and help keep community
+          pricing up to date.
         </>,
         <>
-          Store part numbers for filters, tires, brakes, batteries, and more, and search
+          <strong className="text-slate-100">Smart Trip Tracking:</strong> Track
+          trips automatically or manually, review trip drafts, and keep your
+          trip history organized.
+        </>,
+        <>
+          <strong className="text-slate-100">Saved Places:</strong> Save Home,
+          Work, and custom locations to support smarter trip detection and
+          tracking.
+        </>,
+        <>
+          <strong className="text-slate-100">
+            Vehicle Health &amp; Insights:
+          </strong>{" "}
+          Monitor registration, insurance, inspection, oil life, fluid levels,
+          tire pressure, battery age, brake condition, and fuel economy.
+        </>,
+        <>
+          <strong className="text-slate-100">Parts Management:</strong> Store
+          part numbers for filters, tires, brakes, batteries, and more. Search
           for compatible parts based on your vehicle.
         </>,
         <>
-          Save documents and important records in one place with a built-in document
-          vault.
+          <strong className="text-slate-100">Document Vault:</strong> Store
+          important vehicle documents and records in one organized place.
         </>,
         <>
-          Export reports for cleaner records, maintenance history, and easier sharing.
+          <strong className="text-slate-100">Reports &amp; Exports:</strong>{" "}
+          Export vehicle records and maintenance history for easier
+          recordkeeping and sharing.
         </>,
         <>
-          Add reminders for maintenance, renewals, and other vehicle tasks, including
-          automatic expiration reminders for key legal dates.
+          <strong className="text-slate-100">Smart Reminders:</strong> Stay
+          ahead of maintenance, renewals, and vehicle tasks with customizable
+          reminders and automatic expiration alerts.
         </>,
         <>
-          Use CarPlay support for in-vehicle access to key driving and fuel-related
-          experiences.
+          <strong className="text-slate-100">Apple CarPlay:</strong> Access key
+          driving, trip tracking, and fuel-related experiences directly from
+          your vehicle.
         </>,
       ]}
       builtWith={[

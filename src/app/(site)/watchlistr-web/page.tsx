@@ -21,14 +21,27 @@ export default function Page({
 }: SlideNavProps) {
   const router = useRouter();
 
-  const screenshots = [LoginPage, SignupPage, HomePage, MoviesPage, TVShowsPage];
+  const screenshots = [
+    LoginPage,
+    SignupPage,
+    HomePage,
+    MoviesPage,
+    TVShowsPage,
+  ];
 
   return (
     <ProjectPage
       layoutVariant="showcase"
       platformLabel="Web"
       heroScreenshots={[HomePage]}
-      subtle={<>Discover and organize movies and shows through a connected Watchlistr experience built for the web.</>}
+      showcasePreviewTitle="Your Entertainment, Organized"
+      showcasePreviewDescription="movies, shows, reminders, & watchlists"
+      subtle={
+        <>
+          Discover and organize movies and shows through a connected Watchlistr
+          experience built for the web.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -43,7 +56,7 @@ export default function Page({
         webAspect: "16/9",
         webSizes: "(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px",
         fit: "cover",
-        intervalMs: 4000
+        intervalMs: 4000,
       }}
       actions={({ openFeedback }) => [
         {
@@ -56,14 +69,11 @@ export default function Page({
       ]}
       description={
         <p className="leading-relaxed">
-          <strong>
-            Enhance your entertainment experience with{" "}
-            <span className="text-var(--accent)">Watchlistr</span>
-          </strong>{" "}
-          — a platform designed to help you track, discover, and organize your
-          favorite Movies and TV Shows across web and iOS. What began as a
-          personal web project has evolved into a seamless, integrated experience
-          between the{" "}
+          Enhance your entertainment experience with{" "}
+          <strong className="text-(--accent)">Watchlistr</strong> — a platform
+          designed to help you track, discover, and organize your favorite
+          Movies and TV Shows across web and iOS. What began as a personal web
+          project has evolved into a seamless, integrated experience between the{" "}
           <a
             href="https://www.rubenmanzano.com/watchlistr-web"
             target="_blank"
@@ -87,33 +97,61 @@ export default function Page({
       featureTitle="Features"
       features={[
         <>
-          <strong className="text-slate-100">Unified Experience:</strong> Log in on either platform — your watchlists stay in sync
-          between the web and mobile apps.
+          <strong className="text-slate-100">Unified Experience:</strong> Log in
+          on either platform — your watchlists stay in sync between the web and
+          mobile apps.
         </>,
         <>
-          <strong className="text-slate-100">Personal Watchlists:</strong> Track what you&apos;re watching, finished, or planning.
+          <strong className="text-slate-100">Personal Watchlists:</strong> Track
+          what you&apos;re watching, finished, or planning.
         </>,
         <>
-          <strong className="text-slate-100">Discover New Content:</strong> Explore upcoming, popular, and top-rated titles.
+          <strong className="text-slate-100">Discover New Content:</strong>{" "}
+          Explore upcoming, popular, and top-rated titles.
         </>,
         <>
-          <strong className="text-slate-100">Streaming Availability:</strong> Quickly see where a title is available to watch.
+          <strong className="text-slate-100">Streaming Availability:</strong>{" "}
+          Quickly see where a title is available to watch.
         </>,
         <>
-          <strong className="text-slate-100">Intuitive Browsing:</strong> Sort and filter across genres to find hidden gems.
+          <strong className="text-slate-100">Intuitive Browsing:</strong> Sort
+          and filter across genres to find hidden gems.
         </>,
         <>
-          <strong className="text-slate-100">Seamless Account Integration:</strong> Preferences and lists stay consistent everywhere.
+          <strong className="text-slate-100">
+            Seamless Account Integration:
+          </strong>{" "}
+          Preferences and lists stay consistent everywhere.
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
         { src: AppImages.react, alt: "React", href: "https://react.dev/" },
         { src: AppImages.vite, alt: "Vite", href: "https://vitejs.dev/" },
-        { src: AppImages.firebase, alt: "Firebase", href: "https://firebase.google.com/" },
-        { src: AppImages.javascript, alt: "JavaScript", href: "https://developer.mozilla.org/docs/Web/JavaScript" },
-        { src: AppImages.termsConditions, alt: "Terms", onClick: () => router.push("/watchlistr-web/terms") },
-        { src: AppImages.privacyPolicy, alt: "Privacy", onClick: () => router.push("/watchlistr-web/privacy") },
+        {
+          src: AppImages.firebase,
+          alt: "Firebase",
+          href: "https://firebase.google.com/",
+        },
+        {
+          src: AppImages.javascript,
+          alt: "JavaScript",
+          href: "https://developer.mozilla.org/docs/Web/JavaScript",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/watchlistr-web/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/watchlistr-web/privacy"),
+        },
       ]}
     />
   );

@@ -1,11 +1,12 @@
 // app/(site)/starship-pixelscape/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import MainMenuView from "@/components/Projects/StarshipPixelscape/Screenshots/StarshipPixelscape_MainMenu.png";
@@ -85,48 +86,7 @@ const versionHistory = [
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(versionHistory[0].version);
-
-  const selected = useMemo(
-    () => versionHistory.find((item) => item.version === selectedVersion) ?? versionHistory[0],
-    [selectedVersion]
-  );
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-          <p className="text-sm text-slate-400">View Starship Pixelscape version history.</p>
-        </div>
-
-        <select
-          value={selectedVersion}
-          onChange={(event) => setSelectedVersion(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-        >
-          {versionHistory.map((item) => (
-            <option key={item.version} value={item.version}>
-              Version {item.version}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-        <h4 className="mb-3 text-lg font-bold text-white">{selected.title}</h4>
-
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -173,6 +133,8 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS"
       heroScreenshots={[MainMenuView, SpaceshipView]}
+      showcasePreviewTitle="Classic Arcade, Reimagined"
+      showcasePreviewDescription="unlock ships, collect power-ups, and challenge other pilots"
       subtle={<>Pilot your ship through a fast arcade challenge filled with meteors, weapons, upgrades, and missions.</>}
       showArrows={showArrows}
       nextSlide={nextSlide}
@@ -201,14 +163,12 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p>
-            <strong>
-              Blast off into an epic adventure with{" "}
-              <span className="text-(--accent)">Starship Pixelscape</span>!
-            </strong>
-          </p>
+  Blast off into an epic adventure with{" "}
+  <strong className="text-(--accent)">Starship Pixelscape</strong>!
+</p>
 
           <p>
-            Embark on a thrilling journey through the pixelated cosmos in Starship Pixelscape! Dodge, blast, and conquer your way through this retro-inspired space shooter filled with danger, intense battles, and endless action. Go solo for a high-score run, push your limits in Boss Rush, or jump online and challenge pilots across the galaxy.
+            Embark on a thrilling journey through the pixelated cosmos in <strong className="text-(--accent)">Starship Pixelscape</strong>! Dodge, blast, and conquer your way through this retro-inspired space shooter filled with danger, intense battles, and endless action. Go solo for a high-score run, push your limits in Boss Rush, or jump online and challenge pilots across the galaxy.
           </p>
 
           <p>Ready to take on the cosmos?</p>

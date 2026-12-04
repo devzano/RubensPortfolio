@@ -1,11 +1,12 @@
 // app/(site)/reciperealm/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import WelcomeView from "@/components/Projects/RecipeRealm/Screenshots/RecipeRealm_WelcomeView.png";
@@ -127,48 +128,7 @@ const versionHistory = [
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(versionHistory[0].version);
-
-  const selected = useMemo(
-    () => versionHistory.find((item) => item.version === selectedVersion) ?? versionHistory[0],
-    [selectedVersion]
-  );
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-          <p className="text-sm text-slate-400">View RecipeRealm version history.</p>
-        </div>
-
-        <select
-          value={selectedVersion}
-          onChange={(event) => setSelectedVersion(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-        >
-          {versionHistory.map((item) => (
-            <option key={item.version} value={item.version}>
-              Version {item.version}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-        <h4 className="mb-3 text-lg font-bold text-white">{selected.title}</h4>
-
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -206,7 +166,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS"
       heroScreenshots={[HomeView, DetailsView]}
-      subtle={<>Create, import, organize, and share recipes through a personal collection of digital cookbooks.</>}
+      showcasePreviewTitle="Your Personal Digital Cookbook"
+      showcasePreviewDescription="save, discover, and share the recipes you love"
+      subtle={
+        <>
+          Create, import, organize, and share recipes through a personal
+          collection of digital cookbooks.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -234,12 +201,12 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p>
+            a world of flavors with{" "}
             <strong>
-              Discover a world of flavors with{" "}
-              <span className="text-var(--accent)">RecipeRealm</span>
+              <span className="text-(--accent)">RecipeRealm</span>
             </strong>{" "}
-            — create, save, and share culinary creations with ease. Organize beautifully,
-            explore new dishes, and customize your cooking.
+            — create, save, and share culinary creations with ease. Organize
+            beautifully, explore new dishes, and customize your cooking.
           </p>
 
           <WhatsNewSection />
@@ -248,57 +215,99 @@ export default function Page({
       featureTitle="Features"
       features={[
         <>
-          <strong className="text-slate-100">Store &amp; Browse:</strong> Full recipe cards with times, images, ingredients, and
-          steps.
+          <strong className="text-slate-100">Store &amp; Browse:</strong> Full
+          recipe cards with times, images, ingredients, and steps.
         </>,
         <>
-          <strong className="text-slate-100">In-App Browser &amp; Ingredient Capture:</strong> Scan ingredients from web pages.
+          <strong className="text-slate-100">
+            In-App Browser &amp; Ingredient Capture:
+          </strong>{" "}
+          Scan ingredients from web pages.
         </>,
         <>
-          <strong className="text-slate-100">Images Made Easy:</strong> Library, camera, or Google image search.
+          <strong className="text-slate-100">Images Made Easy:</strong> Library,
+          camera, or Google image search.
         </>,
         <>
-          <strong className="text-slate-100">Edit Anytime:</strong> Update sections and crop photos effortlessly.
+          <strong className="text-slate-100">Edit Anytime:</strong> Update
+          sections and crop photos effortlessly.
         </>,
         <>
-          <strong className="text-slate-100">Step-by-Step Tracking:</strong> Check off ingredients/steps; reset for re-use.
+          <strong className="text-slate-100">Step-by-Step Tracking:</strong>{" "}
+          Check off ingredients/steps; reset for re-use.
         </>,
         <>
-          <strong className="text-slate-100">Quick Search &amp; Filters:</strong> Search bar + filters (time, cuisine).
+          <strong className="text-slate-100">
+            Quick Search &amp; Filters:
+          </strong>{" "}
+          Search bar + filters (time, cuisine).
         </>,
         <>
-          <strong className="text-slate-100">Dietary Preferences:</strong> Tag for gluten-free, sugar-free, etc.
+          <strong className="text-slate-100">Dietary Preferences:</strong> Tag
+          for gluten-free, sugar-free, etc.
         </>,
         <>
-          <strong className="text-slate-100">Share the Flavor:</strong> Share/import directly into the app.
+          <strong className="text-slate-100">Share the Flavor:</strong>{" "}
+          Share/import directly into the app.
         </>,
         <>
-          <strong className="text-slate-100">Easy Additions:</strong> Paste full recipe content (incl. images).
+          <strong className="text-slate-100">Easy Additions:</strong> Paste full
+          recipe content (incl. images).
         </>,
         <>
-          <strong className="text-slate-100">Community &amp; AI Assistant:</strong> Chefs Assistant (OpenAI), 12 msgs/day for
-          members.
+          <strong className="text-slate-100">
+            Community &amp; AI Assistant:
+          </strong>{" "}
+          Chefs Assistant (OpenAI), 12 msgs/day for members.
         </>,
         <>
-          <strong className="text-slate-100">Random Recipe Banner:</strong> Fresh inspiration each launch.
+          <strong className="text-slate-100">Random Recipe Banner:</strong>{" "}
+          Fresh inspiration each launch.
         </>,
         <>
-          <strong className="text-slate-100">My Recipe Starter:</strong> One recipe included to begin.
+          <strong className="text-slate-100">My Recipe Starter:</strong> One
+          recipe included to begin.
         </>,
         <>
-          <strong className="text-slate-100">Recipe Books:</strong> Organize into books; drag, drop, and sort.
+          <strong className="text-slate-100">Recipe Books:</strong> Organize
+          into books; drag, drop, and sort.
         </>,
         <>
-          <strong className="text-slate-100">Color UI:</strong> Choose your tint color.
+          <strong className="text-slate-100">Color UI:</strong> Choose your tint
+          color.
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
-        { src: AppImages.xcode, alt: "Xcode", href: "https://developer.apple.com/xcode/" },
-        { src: AppImages.coredata, alt: "Core Data", href: "https://developer.apple.com/documentation/coredata/" },
-        { src: AppImages.swiftui, alt: "SwiftUI", href: "https://developer.apple.com/xcode/swiftui/" },
-        { src: AppImages.termsConditions, alt: "Terms", onClick: () => router.push("/reciperealm/terms") },
-        { src: AppImages.privacyPolicy, alt: "Privacy", onClick: () => router.push("/reciperealm/privacy") },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
+        {
+          src: AppImages.xcode,
+          alt: "Xcode",
+          href: "https://developer.apple.com/xcode/",
+        },
+        {
+          src: AppImages.coredata,
+          alt: "Core Data",
+          href: "https://developer.apple.com/documentation/coredata/",
+        },
+        {
+          src: AppImages.swiftui,
+          alt: "SwiftUI",
+          href: "https://developer.apple.com/xcode/swiftui/",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/reciperealm/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/reciperealm/privacy"),
+        },
       ]}
     />
   );

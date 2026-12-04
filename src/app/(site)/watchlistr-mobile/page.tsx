@@ -3,7 +3,6 @@
 import React, {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -13,6 +12,7 @@ import { Download, X } from "lucide-react";
 import { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // MARK: - Screenshots (iOS)
 
@@ -210,88 +210,7 @@ const versionHistory = [
 // MARK: - What's New Section
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(
-    versionHistory[0].version,
-  );
-
-  const selected = useMemo(
-    () =>
-      versionHistory.find(
-        (item) => item.version === selectedVersion,
-      ) ?? versionHistory[0],
-    [selectedVersion],
-  );
-
-  const isLatestVersion =
-    selected.version === versionHistory[0].version;
-
-  return (
-    <section className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl shadow-black/20 backdrop-blur-md sm:p-6">
-      {/* Header */}
-
-      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-bold text-white">
-            What’s New
-          </h2>
-
-          <p className="mt-1 text-sm text-slate-400">
-            view Watchlistr version history
-          </p>
-        </div>
-
-        <select
-          aria-label="Select Watchlistr version"
-          value={selectedVersion}
-          onChange={(event) =>
-            setSelectedVersion(event.target.value)
-          }
-          className="min-h-11 w-full cursor-pointer rounded-xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent) sm:w-auto"
-        >
-          {versionHistory.map((item) => (
-            <option
-              key={item.version}
-              value={item.version}
-            >
-              Version {item.version}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Release Notes */}
-
-      <div
-        key={selected.version}
-        className="rounded-xl border border-white/10 bg-black/30 p-5"
-      >
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <h3 className="text-lg font-bold text-white">
-            {selected.title}
-          </h3>
-
-          {isLatestVersion && (
-            <span className="rounded-full bg-(--accent-soft) px-2.5 py-1 text-xs font-semibold text-(--accent-light)">
-              Latest
-            </span>
-          )}
-        </div>
-
-        <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3"
-            >
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 // MARK: - Download Paths
@@ -433,12 +352,12 @@ export default function Page({
         layoutVariant="showcase"
         heroActionCount={3}
         platformLabel="iOS + Android"
-        showcasePreviewTitle="Your entertainment, organized"
-        showcasePreviewDescription="Movies, shows, reminders, and watchlists."
+        showcasePreviewTitle="Your Entertainment, Organized"
+        showcasePreviewDescription="movies, shows, reminders, & watchlists"
         secondaryActionTitle="More Ways To Install"
         secondaryActionDescription={
           <>
-            choose a beta build or install <b>Watchlistr</b> directly on your device
+            choose a beta build or install <b className="text-(--accent)">Watchlistr</b> directly on your device
           </>
         }
         galleryDescription="swipe through the iOS and Android experience"
@@ -507,22 +426,25 @@ export default function Page({
           },
         ]}
         description={
-          <p className="leading-relaxed">
-            <strong>
-              Discover and track your favorite movies and shows
-              with{" "}
-              <span className="text-(--accent)">
-                Watchlistr
-              </span>
-            </strong>{" "}
-            — your personalized hub for keeping up with the latest
-            releases, hidden gems, and timeless classics. With an
-            intuitive design, powerful search tools, and smart
-            watchlist management, Watchlistr makes it effortless
-            to stay on top of your entertainment journey.
-          </p>
+          <div className="space-y-4 leading-relaxed">
+            <p>
+                Discover and track your favorite movies and shows
+                with{" "}
+              <strong>
+                <span className="text-(--accent)">
+                  Watchlistr
+                </span>{" "}
+              </strong>
+              — your personalized hub for keeping up with the latest
+              releases, hidden gems, and timeless classics. With an
+              intuitive design, powerful search tools, and smart
+              watchlist management, <b className="text-(--accent)">Watchlistr</b> makes it effortless
+              to stay on top of your entertainment journey.
+            </p>
+
+            <WhatsNewSection />
+          </div>
         }
-        whatsNew={<WhatsNewSection />}
         featureTitle="Features"
         features={[
           <>
@@ -577,7 +499,7 @@ export default function Page({
             </strong>{" "}
             Mark movies or individual episodes as “watched,”
             long-press to set reminders or toggle statuses, auto
-            “New Episode” badges, sort by status/alpha/added date,
+            “New Episode” badges, sort by status/alphabetical/added date,
             and organize into folders.
           </>,
           <>
@@ -589,7 +511,7 @@ export default function Page({
           </>,
           <>
             <strong className="text-slate-100">
-              Secure Sign-In:
+              Secure Login:
             </strong>{" "}
             Apple/Google auth with Firebase; try as a guest via a
             temp user.

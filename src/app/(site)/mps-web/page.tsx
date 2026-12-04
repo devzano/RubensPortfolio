@@ -20,19 +20,21 @@ export default function Page({
 }: SlideNavProps) {
   const router = useRouter();
 
-  const screenshots = [
-    MPSHomePage,
-    MPSBrowsePage,
-    MPSDetailPage,
-    MPSAuthPage,
-  ];
+  const screenshots = [MPSHomePage, MPSBrowsePage, MPSDetailPage, MPSAuthPage];
 
   return (
     <ProjectPage
       layoutVariant="showcase"
       platformLabel="Web"
       heroScreenshots={[MPSHomePage]}
-      subtle={<>A focused storefront for discovering collectibles, viewing product details, and managing purchases online.</>}
+      showcasePreviewTitle="Your Next Collectible Awaits"
+      showcasePreviewDescription="browse collectibles, discover new arrivals, and shop with ease"
+      subtle={
+        <>
+          A focused storefront for discovering collectibles, viewing product
+          details, and managing purchases online.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -47,7 +49,7 @@ export default function Page({
         webAspect: "16/9",
         webSizes: "(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px",
         fit: "cover",
-        intervalMs: 4000
+        intervalMs: 4000,
       }}
       actions={({ openFeedback }) => [
         {
@@ -59,11 +61,9 @@ export default function Page({
       ]}
       description={
         <p className="leading-relaxed">
-          <strong>
-            Shop, collect, and show off your favorite Funko Pops with{" "}
-            <span className="text-var(--accent)">Manzanos PopShop</span>
-          </strong>{" "}
-          — a unique storefront powered by passion, built for collectors, and
+          Shop, collect, and show off your favorite Funko Pops with{" "}
+          <strong className="text-(--accent)">Manzanos PopShop</strong> — a
+          unique storefront powered by passion, built for collectors, and
           curated from a personal vault of iconic vinyl figures.
         </p>
       }
@@ -75,7 +75,9 @@ export default function Page({
           editions. Filter by series/exclusives with rich photos and stock info.
         </>,
         <>
-          <strong className="text-slate-100">Secure Checkout with Stripe:</strong>{" "}
+          <strong className="text-slate-100">
+            Secure Checkout with Stripe:
+          </strong>{" "}
           Fast, safe payments and instant stock reservations to avoid missing
           out.
         </>,
@@ -98,13 +100,36 @@ export default function Page({
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
-        { src: AppImages.xcode, alt: "Xcode", href: "https://developer.apple.com/xcode/" },
-        { src: AppImages.swiftui, alt: "SwiftUI", href: "https://developer.apple.com/xcode/swiftui/" },
-        { src: AppImages.expo, alt: "Expo", href: "https://docs.expo.dev/" },
-        { src: AppImages.firebase, alt: "Firebase", href: "https://firebase.google.com/" },
-        { src: AppImages.termsConditions, alt: "Terms", onClick: () => router.push("/mps-web/terms") },
-        { src: AppImages.privacyPolicy, alt: "Privacy", onClick: () => router.push("/mps-web/privacy") },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
+        {
+          src: AppImages.vs,
+          alt: "Visual Studio",
+          href: "https://visualstudio.microsoft.com/",
+        },
+        {
+          src: AppImages.expo,
+          alt: "Expo",
+          href: "https://docs.expo.dev/",
+        },
+        {
+          src: AppImages.firebase,
+          alt: "Firebase",
+          href: "https://firebase.google.com/",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/mps-web/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/mps-web/privacy"),
+        },
       ]}
     />
   );

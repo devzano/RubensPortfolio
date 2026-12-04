@@ -68,9 +68,7 @@ export type ProjectPageProps = {
   className?: string;
 };
 
-type ProjectAction = NonNullable<
-  ProjectHeaderProps["actions"]
->[number];
+type ProjectAction = NonNullable<ProjectHeaderProps["actions"]>[number];
 
 // MARK: - Showcase Action
 
@@ -85,8 +83,7 @@ function ShowcaseAction({ action }: { action: ProjectAction }) {
       <Play aria-hidden="true" size={17} />
     ) : action.label === "TestFlight" ? (
       <Rocket aria-hidden="true" size={17} />
-    ) : action.label.includes("IPA") ||
-      action.label.includes("APK") ? (
+    ) : action.label.includes("IPA") || action.label.includes("APK") ? (
       <Download aria-hidden="true" size={17} />
     ) : action.label.includes("Feedback") ? (
       <MessageSquare aria-hidden="true" size={17} />
@@ -95,9 +92,7 @@ function ShowcaseAction({ action }: { action: ProjectAction }) {
       <ExternalLink aria-hidden="true" size={17} />
     ) : null;
 
-  const isPrimary =
-    action.variant === "primary" ||
-    action.variant === "accent";
+  const isPrimary = action.variant === "primary" || action.variant === "accent";
 
   const className = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-lg shadow-black/20 transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent) ${
     isPrimary
@@ -106,8 +101,7 @@ function ShowcaseAction({ action }: { action: ProjectAction }) {
   }`;
 
   if (action.href) {
-    const isExternal =
-      action.external ?? /^https?:\/\//i.test(action.href);
+    const isExternal = action.external ?? /^https?:\/\//i.test(action.href);
 
     return isExternal ? (
       <a
@@ -128,11 +122,7 @@ function ShowcaseAction({ action }: { action: ProjectAction }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={action.onClick}
-      className={className}
-    >
+    <button type="button" onClick={action.onClick} className={className}>
       {icon}
       {action.label}
     </button>
@@ -167,18 +157,16 @@ export default function ProjectPage({
   platformLabel,
   showcasePreviewTitle,
   showcasePreviewDescription,
-  secondaryActionTitle = "More ways to explore",
+  secondaryActionTitle = "More Ways To Explore",
   secondaryActionDescription,
   galleryDescription,
   featuresDescription,
   projectDetailsDescription,
   className = "",
 }: ProjectPageProps) {
-  const [isFeedbackModalOpen, setIsFeedbackModalOpen] =
-    useState(false);
+  const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
 
-  const [isSubmittingFeedback, setIsSubmittingFeedback] =
-    useState(false);
+  const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
 
   const [feedbackStatus, setFeedbackStatus] = useState<{
     tone: "success" | "error" | null;
@@ -206,9 +194,7 @@ export default function ProjectPage({
     setIsFeedbackModalOpen(true);
   };
 
-  const handleFeedbackSubmit = async (
-    e: React.FormEvent<HTMLFormElement>,
-  ) => {
+  const handleFeedbackSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setIsSubmittingFeedback(true);
@@ -250,8 +236,7 @@ export default function ProjectPage({
         setFeedbackStatus({
           tone: "error",
           message:
-            data?.error ??
-            "Failed to send feedback. Please try again later.",
+            data?.error ?? "Failed to send feedback. Please try again later.",
         });
       }
     } catch {
@@ -272,24 +257,17 @@ export default function ProjectPage({
     return actions ?? [];
   }, [actions]);
 
-  const { cssVars } = useIconAccent(
-    autoThemeFromIcon ? icon : undefined,
-    {
-      fallback: themeFallback,
-    },
-  );
+  const { cssVars } = useIconAccent(autoThemeFromIcon ? icon : undefined, {
+    fallback: themeFallback,
+  });
 
   // MARK: - Showcase Layout
 
   if (layoutVariant === "showcase") {
     const isWebPreview = screenshotProps?.variant === "web";
-    const primaryActions = headerActions.slice(
-      0,
-      heroActionCount,
-    );
+    const primaryActions = headerActions.slice(0, heroActionCount);
 
-    const secondaryActions =
-      headerActions.slice(heroActionCount);
+    const secondaryActions = headerActions.slice(heroActionCount);
 
     const previewScreenshots = heroScreenshots?.length
       ? heroScreenshots
@@ -362,10 +340,7 @@ export default function ProjectPage({
             {primaryActions.length > 0 && (
               <div className="flex flex-wrap gap-3">
                 {primaryActions.map((action) => (
-                  <ShowcaseAction
-                    key={action.label}
-                    action={action}
-                  />
+                  <ShowcaseAction key={action.label} action={action} />
                 ))}
               </div>
             )}
@@ -376,14 +351,11 @@ export default function ProjectPage({
               <div className="mb-5 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold text-(--accent-light)">
-                    {showcasePreviewTitle ?? `${title} at a glance`}
+                    {showcasePreviewTitle}
                   </p>
 
                   <p className="mt-1 text-sm text-slate-400">
-                    {showcasePreviewDescription ??
-                      (isWebPreview
-                        ? "A closer look at the web experience."
-                        : "A closer look at the mobile experience.")}
+                    {showcasePreviewDescription}
                   </p>
                 </div>
 
@@ -429,17 +401,16 @@ export default function ProjectPage({
 
                 <p className="mt-2 leading-7 text-slate-300">
                   {secondaryActionDescription ?? (
-                    <>Choose another way to access <b>{title}</b>.</>
+                    <>
+                      Choose another way to access <b>{title}</b>.
+                    </>
                   )}
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 {secondaryActions.map((action) => (
-                  <ShowcaseAction
-                    key={action.label}
-                    action={action}
-                  />
+                  <ShowcaseAction key={action.label} action={action} />
                 ))}
               </div>
             </div>
@@ -450,13 +421,9 @@ export default function ProjectPage({
 
         {description && (
           <section className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl shadow-black/20 backdrop-blur-md sm:p-6">
-            <h2 className="mb-3 text-xl font-bold text-white">
-              About {title}
-            </h2>
+            <h2 className="mb-3 text-xl font-bold text-white">About <span className="text-(--accent)">{title}</span></h2>
 
-            <div className="leading-7 text-slate-300">
-              {description}
-            </div>
+            <div className="leading-7 text-slate-300">{description}</div>
           </section>
         )}
 
@@ -465,12 +432,13 @@ export default function ProjectPage({
         <section className="mt-10">
           <div className="mb-5">
             <h2 className="text-3xl font-bold text-white">
-              Inside {title}
+              Inside <span className="text-(--accent)">{title}</span>
             </h2>
 
-            <p className="mt-2 text-slate-300">
-              {galleryDescription ?? `Explore the ${resolvedPlatformLabel.toLowerCase()} experience.`}
-            </p>
+            {/* <p className="mt-2 text-slate-300">
+              {galleryDescription ??
+                `explore the ${resolvedPlatformLabel} experience`}
+            </p> */}
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl shadow-black/30 ring-1 ring-white/10 backdrop-blur-md">
@@ -496,13 +464,16 @@ export default function ProjectPage({
         {features && features.length > 0 && (
           <section className="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-xl shadow-black/20">
             <div className="mb-6 max-w-2xl">
-              <h2 className="text-3xl font-bold text-white">
-                {featureTitle}
-              </h2>
+              <h2 className="text-3xl font-bold text-white">{featureTitle}</h2>
 
-              <p className="mt-2 leading-7 text-slate-300">
-                {featuresDescription ?? `Core capabilities and workflows in ${title}.`}
-              </p>
+              {/* <p className="mt-2 leading-7 text-slate-300">
+                {featuresDescription ?? (
+                  <>
+                    core capabilities and workflows in{" "}
+                    <strong className="font-bold text-white">{title}</strong>
+                  </>
+                )}
+              </p> */}
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -532,9 +503,16 @@ export default function ProjectPage({
                       Project Details
                     </h2>
 
-                    <p className="mt-1 text-sm leading-6 text-slate-400">
-                      {projectDetailsDescription ?? `Tools and technologies used to build ${title}.`}
-                    </p>
+                    {/* <p className="mt-1 text-sm leading-6 text-slate-400">
+                      {projectDetailsDescription ?? (
+                        <>
+                          tools and technologies used to build{" "}
+                          <strong className="font-bold text-white">
+                            {title}
+                          </strong>
+                        </>
+                      )}
+                    </p> */}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 lg:justify-end">
@@ -556,21 +534,14 @@ export default function ProjectPage({
                       );
 
                       if (logo.href) {
-                        const isExternal =
-                          /^https?:\/\//i.test(logo.href);
+                        const isExternal = /^https?:\/\//i.test(logo.href);
 
                         return (
                           <Link
                             key={key}
                             href={logo.href}
-                            target={
-                              isExternal ? "_blank" : undefined
-                            }
-                            rel={
-                              isExternal
-                                ? "noopener noreferrer"
-                                : undefined
-                            }
+                            target={isExternal ? "_blank" : undefined}
+                            rel={isExternal ? "noopener noreferrer" : undefined}
                             className={logoClassName}
                             aria-label={logo.alt}
                             title={logo.alt}
@@ -612,11 +583,7 @@ export default function ProjectPage({
 
             {/* What's New */}
 
-            {whatsNew && (
-              <div className="w-full">
-                {whatsNew}
-              </div>
-            )}
+            {whatsNew && <div className="w-full">{whatsNew}</div>}
           </div>
         )}
 
@@ -677,13 +644,10 @@ export default function ProjectPage({
 
           {/* Description and Features */}
 
-          {(description ||
-            (features && features.length > 0)) && (
+          {(description || (features && features.length > 0)) && (
             <div className="mx-auto mt-6 max-w-5xl rounded-xl border border-white/10 bg-white/5 p-6 text-slate-200 shadow-lg shadow-black/20">
               {description && (
-                <div className="leading-relaxed">
-                  {description}
-                </div>
+                <div className="leading-relaxed">{description}</div>
               )}
 
               {features && features.length > 0 && (
@@ -719,17 +683,12 @@ export default function ProjectPage({
                 );
 
                 return (
-                  <span
-                    key={`${logo.alt}-${index}`}
-                    className="inline-block"
-                  >
+                  <span key={`${logo.alt}-${index}`} className="inline-block">
                     {logo.href ? (
                       <Link
                         href={logo.href}
                         target={
-                          /^https?:\/\//i.test(logo.href)
-                            ? "_blank"
-                            : undefined
+                          /^https?:\/\//i.test(logo.href) ? "_blank" : undefined
                         }
                       >
                         {img}
@@ -755,11 +714,7 @@ export default function ProjectPage({
 
           {/* What's New */}
 
-          {whatsNew && (
-            <div className="mx-auto mt-6 max-w-5xl">
-              {whatsNew}
-            </div>
-          )}
+          {whatsNew && <div className="mx-auto mt-6 max-w-5xl">{whatsNew}</div>}
         </div>
       </div>
 

@@ -35,6 +35,13 @@ export const ROUTE_THEMES: ThemeConfig[] = [
     accent: "#7CE7A7",
   },
   {
+    match: (pathname) => pathname.startsWith("/stophop"),
+    icon: AppImages.stopHop,
+    accent: "#0AD4F2",
+    // The icon's cyan is too saturated for the icon sampler, which would pick a dark teal.
+    lockAccent: true,
+  },
+  {
     match: (pathname) => pathname.startsWith("/mps-mobile") || pathname.startsWith("/mps-web"),
     icon: AppImages.manzanosPopShop,
     accent: "#5C5F5E",

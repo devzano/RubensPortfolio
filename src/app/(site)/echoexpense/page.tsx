@@ -1,11 +1,12 @@
 // src/app/(site)/echoexpense/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import LoginView from "@/components/Projects/EchoExpense/Screenshots/EchoExpense_LoginView.png";
@@ -112,48 +113,7 @@ const versionHistory = [
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(versionHistory[0].version);
-
-  const selected = useMemo(
-    () => versionHistory.find((item) => item.version === selectedVersion) ?? versionHistory[0],
-    [selectedVersion]
-  );
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-          <p className="text-sm text-slate-400">View EchoExpense version history.</p>
-        </div>
-
-        <select
-          value={selectedVersion}
-          onChange={(event) => setSelectedVersion(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-        >
-          {versionHistory.map((item) => (
-            <option key={item.version} value={item.version}>
-              Version {item.version}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-        <h4 className="mb-3 text-lg font-bold text-white">{selected.title}</h4>
-
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -191,7 +151,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS"
       heroScreenshots={[HomeView2, Details]}
-      subtle={<>Plan bills and paydays with a clear calendar, flexible reminders, and an organized financial timeline.</>}
+      showcasePreviewTitle="Stay Ahead Of Your Finances"
+      showcasePreviewDescription="track bills, manage paydays, and build better financial habits"
+      subtle={
+        <>
+          Plan bills and paydays with a clear calendar, flexible reminders, and
+          an organized financial timeline.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -219,48 +186,80 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p>
-            <strong>
-              Stay on top of your current and upcoming bills with{" "}
-              <span className="text-var(--accent)">EchoExpense</span>
-            </strong>{" "}
-            — an all-in-one, modern bill &amp; payday tracker that keeps your finances
-            clear and organized.
+            Stay on top of your current and upcoming bills with{" "}
+            <strong className="text-(--accent)">EchoExpense</strong> — an
+            all-in-one, modern bill &amp; payday tracker that keeps your
+            finances clear and organized.
           </p>
 
           <WhatsNewSection />
         </div>
       }
-      featureTitle="Highlights"
+      featureTitle="Features"
       features={[
         <>
-          <strong className="text-slate-100">Manage bills:</strong> Create, edit, mark paid/unpaid, view history and
-          notifications from a clean details view.
+          <strong className="text-slate-100">Manage Bills:</strong> Create,
+          edit, mark paid/unpaid, view history and notifications from a clean
+          details view.
         </>,
         <>
-          <strong className="text-slate-100">Paydays:</strong> Add paydays and see end-of-month projections with income
-          overview.
+          <strong className="text-slate-100">Paydays:</strong> Add paydays and
+          see end-of-month projections with income overview.
         </>,
         <>
-          <strong className="text-slate-100">Calendar:</strong> Browse past &amp; upcoming bills side-by-side with paydays.
+          <strong className="text-slate-100">Calendar:</strong> Browse past
+          &amp; upcoming bills side-by-side with paydays.
         </>,
         <>
-          <strong className="text-slate-100">Smart notifications:</strong> Choose alert times and get last-chance reminders.
+          <strong className="text-slate-100">Smart Notifications:</strong>{" "}
+          Choose alert times and get last-chance reminders.
         </>,
         <>
-          <strong className="text-slate-100">Profile insights:</strong> Photo/initials, totals for remaining/paid, and quick account management.
+          <strong className="text-slate-100">Profile Insights:</strong>{" "}
+          Photo/initials, totals for remaining/paid, and quick account
+          management.
         </>,
         <>
-          <strong className="text-slate-100">Secure sign-in:</strong> Apple/Google auth and an intuitive, modern UI.
+          <strong className="text-slate-100">Secure Login:</strong>{" "}
+          Apple/Google auth and an intuitive, modern UI.
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
-        { src: AppImages.xcode, alt: "Xcode", href: "https://developer.apple.com/xcode/" },
-        { src: AppImages.swiftui, alt: "SwiftUI", href: "https://developer.apple.com/xcode/swiftui/" },
-        { src: AppImages.firebase, alt: "Firebase", href: "https://firebase.google.com/" },
-        { src: AppImages.termsConditions, alt: "Terms", onClick: () => router.push("/echoexpense/terms") },
-        { src: AppImages.privacyPolicy, alt: "Privacy", onClick: () => router.push("/echoexpense/privacy") },
-        { src: AppImages.termsConditions, alt: "Security", onClick: () => router.push("/echoexpense/security") },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
+        {
+          src: AppImages.xcode,
+          alt: "Xcode",
+          href: "https://developer.apple.com/xcode/",
+        },
+        {
+          src: AppImages.swiftui,
+          alt: "SwiftUI",
+          href: "https://developer.apple.com/xcode/swiftui/",
+        },
+        {
+          src: AppImages.firebase,
+          alt: "Firebase",
+          href: "https://firebase.google.com/",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/echoexpense/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/echoexpense/privacy"),
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Security",
+          onClick: () => router.push("/echoexpense/security"),
+        },
       ]}
     />
   );

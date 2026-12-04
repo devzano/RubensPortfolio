@@ -1,11 +1,12 @@
 // app/(site)/steda/page.tsx
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import OnboardingView from "@/components/Projects/Steda/Screenshots/Steda_OnboardingView.png";
@@ -17,7 +18,16 @@ import RemindersCreationView from "@/components/Projects/Steda/Screenshots/Steda
 import TabOpenProfileView from "@/components/Projects/Steda/Screenshots/Steda_TabOpenProfileView.png";
 import MoodView from "@/components/Projects/Steda/Screenshots/Steda_MoodView.png";
 
-const screenshots = [OnboardingView, UsernameOnboardingView, HomeView, NewHabitView, CounterCreationView, RemindersCreationView, TabOpenProfileView, MoodView];
+const screenshots = [
+  OnboardingView,
+  UsernameOnboardingView,
+  HomeView,
+  NewHabitView,
+  CounterCreationView,
+  RemindersCreationView,
+  TabOpenProfileView,
+  MoodView,
+];
 
 const versionHistory = [
   {
@@ -53,121 +63,54 @@ const versionHistory = [
 
 const features = [
   <>
-    <strong className="text-slate-100">Flexible Habit Tracking:</strong>{" "}
-    Create habits that fit your life with daily, weekly, specific-date, and
-    monthly schedules.
+    <strong className="text-slate-100">Flexible Habit Tracking:</strong> Create
+    habits that fit your life with daily, weekly, specific-date, and monthly
+    schedules.
   </>,
   <>
-    <strong className="text-slate-100">Powerful Custom Counters:</strong>{" "}
-    Track workouts, water, study sessions, tasks, repetitions, medication, and
+    <strong className="text-slate-100">Powerful Custom Counters:</strong> Track
+    workouts, water, study sessions, tasks, repetitions, medication, and
     personal goals with customizable names, units, colors, icons, and targets.
   </>,
   <>
-    <strong className="text-slate-100">Real-Time Pace Insights:</strong>{" "}
-    View live progress and per-hour tracking insights while managing active
-    counter sessions.
+    <strong className="text-slate-100">Real-Time Pace Insights:</strong> View
+    live progress and per-hour tracking insights while managing active counter
+    sessions.
   </>,
   <>
-    <strong className="text-slate-100">Standalone Reminders:</strong>{" "}
-    Create one-time or recurring reminders for medications, appointments,
-    errands, calls, bills, tasks, and calendar nudges.
+    <strong className="text-slate-100">Standalone Reminders:</strong> Create
+    one-time or recurring reminders for medications, appointments, errands,
+    calls, bills, tasks, and calendar nudges.
   </>,
   <>
-    <strong className="text-slate-100">Apple Reminders Support:</strong>{" "}
-    Sync supported Steda reminders with Apple Reminders, or use Steda
-    notifications on their own.
+    <strong className="text-slate-100">Apple Reminders Support:</strong> Sync
+    supported Steda reminders with Apple Reminders, or use Steda notifications
+    on their own.
   </>,
   <>
-    <strong className="text-slate-100">Daily Mood Check-Ins:</strong>{" "}
-    Quickly record how you feel and uncover emotional patterns through an
-    interactive mood calendar.
+    <strong className="text-slate-100">Daily Mood Check-Ins:</strong> Quickly
+    record how you feel and uncover emotional patterns through an interactive
+    mood calendar.
   </>,
   <>
     <strong className="text-slate-100">Home &amp; Lock Screen Widgets:</strong>{" "}
-    Update counters, view daily content, and keep today’s habits, reminders,
-    and progress close at hand.
+    Update counters, view daily content, and keep today’s habits, reminders, and
+    progress close at hand.
   </>,
   <>
-    <strong className="text-slate-100">Daily Motivation:</strong>{" "}
-    Receive a motivational quote and Word of the Day at a time you choose, then
-    save your favorites in Saved Prompts.
+    <strong className="text-slate-100">Daily Motivation:</strong> Receive a
+    motivational quote and Word of the Day at a time you choose, then save your
+    favorites in Saved Prompts.
   </>,
   <>
-    <strong className="text-slate-100">Visible Progress:</strong>{" "}
-    Build streaks, reach milestones, complete habits, manage sessions, and
-    watch your consistency grow over time.
+    <strong className="text-slate-100">Visible Progress:</strong> Build streaks,
+    reach milestones, complete habits, manage sessions, and watch your
+    consistency grow over time.
   </>,
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(
-    versionHistory[0].version
-  );
-
-  const selected =
-    versionHistory.find((item) => item.version === selectedVersion) ??
-    versionHistory[0];
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5 sm:p-6">
-      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-(--accent)">
-            Version History
-          </p>
-
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-
-          <p className="mt-1 text-sm text-slate-400">
-            Explore the latest Steda updates and improvements.
-          </p>
-        </div>
-
-        <label className="flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Select Version
-
-          <select
-            value={selectedVersion}
-            onChange={(event) => setSelectedVersion(event.target.value)}
-            className="min-w-40 rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm font-semibold normal-case tracking-normal text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-          >
-            {versionHistory.map((item) => (
-              <option key={item.version} value={item.version}>
-                Version {item.version}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:p-5">
-        <div className="mb-4">
-          <div className="mb-2 inline-flex rounded-full border border-(--accent)/20 bg-(--accent)/10 px-3 py-1 text-xs font-bold text-(--accent)">
-            Version {selected.version}
-          </div>
-
-          <h4 className="text-lg font-bold text-white">{selected.title}</h4>
-
-          <p className="mt-1 text-sm leading-relaxed text-slate-400">
-            {selected.description}
-          </p>
-        </div>
-
-        <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)"
-              />
-
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -182,7 +125,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS"
       heroScreenshots={[HomeView, NewHabitView]}
-      subtle={<>Track habits, counters, moods, and reminders through a personal progress dashboard.</>}
+      showcasePreviewTitle="Build Better Habits, Every Day"
+      showcasePreviewDescription="track habits, moods, reminders, and personal progress"
+      subtle={
+        <>
+          Track habits, counters, moods, and reminders through a personal
+          progress dashboard.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -214,14 +164,12 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p className="text-lg text-slate-200">
-            <strong>
-              Build better routines with{" "}
-              <span className="text-(--accent)">Steda</span>.
-            </strong>
+            Build better routines with{" "}
+            <strong className="text-(--accent)">Steda</strong>.
           </p>
 
           <p>
-            Steda is your all-in-one space to build better habits, track what
+            <strong className="text-(--accent)">Steda</strong> is your all-in-one space to build better habits, track what
             matters, manage reminders, and stay connected to how you feel each
             day.
           </p>
@@ -229,7 +177,7 @@ export default function Page({
           <p>
             Whether you’re working toward a goal, improving your mindset,
             remembering important tasks, or simply trying to become more
-            consistent, Steda keeps your routines clear, motivating, and easy to
+            consistent, <strong className="text-(--accent)">Steda</strong> keeps your routines clear, motivating, and easy to
             return to.
           </p>
 

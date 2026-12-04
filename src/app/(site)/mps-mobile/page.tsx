@@ -1,11 +1,12 @@
 // app/(site)/manzanos-popshop/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import ManzanosPopShopHomeTab from "@/components/Projects/MPSMobile/Screenshots/MPSMobile_HomeTab.png";
@@ -36,19 +37,12 @@ const versionHistory = [
   {
     version: "1.0.3",
     title: "1.0.3 Update",
-    items: [
-      "Thank you message.",
-      "Under the hood improvements.",
-    ],
+    items: ["Thank you message.", "Under the hood improvements."],
   },
   {
     version: "1.0.2",
     title: "1.0.2 Update",
-    items: [
-      "Live release.",
-      "Bug fixes.",
-      "Small improvements.",
-    ],
+    items: ["Live release.", "Bug fixes.", "Small improvements."],
   },
   {
     version: "1.0.1",
@@ -58,48 +52,7 @@ const versionHistory = [
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(versionHistory[0].version);
-
-  const selected = useMemo(
-    () => versionHistory.find((item) => item.version === selectedVersion) ?? versionHistory[0],
-    [selectedVersion]
-  );
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-          <p className="text-sm text-slate-400">View Manzanos PopShop version history.</p>
-        </div>
-
-        <select
-          value={selectedVersion}
-          onChange={(event) => setSelectedVersion(event.target.value)}
-          className="rounded-2xl border border-white/10 bg-black/40 px-4 py-2 text-sm font-semibold text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-        >
-          {versionHistory.map((item) => (
-            <option key={item.version} value={item.version}>
-              Version {item.version}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-        <h4 className="mb-3 text-lg font-bold text-white">{selected.title}</h4>
-
-        <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -121,7 +74,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS + Android"
       heroScreenshots={[ManzanosPopShopHomeTab, ManzanosPopShopPopsTab]}
-      subtle={<>Browse collectibles, manage orders, and shop Manzanos PopShop from your phone.</>}
+      showcasePreviewTitle="Your Next Collectible Awaits"
+      showcasePreviewDescription="browse collectibles, discover new arrivals, and shop with ease"
+      subtle={
+        <>
+          Browse collectibles, manage orders, and shop Manzanos PopShop from
+          your phone.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -154,11 +114,9 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p>
-            <strong>
-              Shop, collect, and show off your favorite Funko Pops with{" "}
-              <span className="text-var(--accent)">Manzanos PopShop</span>
-            </strong>{" "}
-            — a unique storefront powered by passion, built for collectors, and
+            Shop, collect, and show off your favorite Funko Pops with{" "}
+            <strong className="text-(--accent)">Manzanos PopShop</strong> — a
+            unique storefront powered by passion, built for collectors, and
             curated from a personal vault of iconic vinyl figures.
           </p>
 
@@ -173,7 +131,9 @@ export default function Page({
           editions. Filter by series/exclusives with rich photos and stock info.
         </>,
         <>
-          <strong className="text-slate-100">Secure Checkout with Stripe:</strong>{" "}
+          <strong className="text-slate-100">
+            Secure Checkout with Stripe:
+          </strong>{" "}
           Fast, safe payments and instant stock reservations to avoid missing
           out.
         </>,
@@ -196,13 +156,37 @@ export default function Page({
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
-        { src: AppImages.xcode, alt: "Xcode", href: "https://developer.apple.com/xcode/" },
-        { src: AppImages.swiftui, alt: "SwiftUI", href: "https://developer.apple.com/xcode/swiftui/" },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
+        {
+          src: AppImages.xcode,
+          alt: "Xcode",
+          href: "https://developer.apple.com/xcode/",
+        },
+        {
+          src: AppImages.swiftui,
+          alt: "SwiftUI",
+          href: "https://developer.apple.com/xcode/swiftui/",
+        },
         { src: AppImages.expo, alt: "Expo", href: "https://docs.expo.dev/" },
-        { src: AppImages.firebase, alt: "Firebase", href: "https://firebase.google.com/" },
-        { src: AppImages.termsConditions, alt: "Terms", onClick: () => router.push("/mps-mobile/terms") },
-        { src: AppImages.privacyPolicy, alt: "Privacy", onClick: () => router.push("/mps-mobile/privacy") },
+        {
+          src: AppImages.firebase,
+          alt: "Firebase",
+          href: "https://firebase.google.com/",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/mps-mobile/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/mps-mobile/privacy"),
+        },
       ]}
     />
   );

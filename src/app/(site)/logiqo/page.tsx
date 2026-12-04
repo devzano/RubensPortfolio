@@ -1,11 +1,12 @@
 // src/app/(site)/logiqo/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import type { SlideNavProps } from "@/types/types";
 import AppImages from "@/constants/images";
 import ProjectPage from "@/components/Projects/ProjectsPage";
+import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 
 // Screenshots
 import LogiqoHomeView_iOS from "@/components/Projects/Logiqo/Screenshots/HomeView_iOS.png";
@@ -30,7 +31,7 @@ const versionHistory = [
     version: "26.0",
     title: "Cards, Nearby Play & Multiplayer Improvements",
     description:
-      "A major Logiqo update expanding card games, nearby multiplayer, match automation, layouts, and overall polish across the app.",
+      "A major update expanding card games, nearby multiplayer, match automation, layouts, and overall polish across the app.",
     items: [
       "Added more card game support, including Blackjack, War, Poker, and Solitaire improvements.",
       "Added Nearby Play support for select multiplayer games.",
@@ -60,77 +61,7 @@ const versionHistory = [
 ];
 
 function WhatsNewSection() {
-  const [selectedVersion, setSelectedVersion] = useState(
-    versionHistory[0].version
-  );
-
-  const selected = useMemo(
-    () =>
-      versionHistory.find((item) => item.version === selectedVersion) ??
-      versionHistory[0],
-    [selectedVersion]
-  );
-
-  return (
-    <section className="mt-8 rounded-3xl border border-white/10 bg-white/4 p-5 sm:p-6">
-      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-(--accent)">
-            Version History
-          </p>
-
-          <h3 className="text-xl font-bold text-white">What’s New</h3>
-
-          <p className="mt-1 text-sm text-slate-400">
-            Explore the latest Logiqo updates and improvements.
-          </p>
-        </div>
-
-        <label className="flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Select Version
-
-          <select
-            value={selectedVersion}
-            onChange={(event) => setSelectedVersion(event.target.value)}
-            className="min-w-40 rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm font-semibold normal-case tracking-normal text-white outline-none transition hover:border-white/20 focus:border-(--accent)"
-          >
-            {versionHistory.map((item) => (
-              <option key={item.version} value={item.version}>
-                Version {item.version}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:p-5">
-        <div className="mb-4">
-          <div className="mb-2 inline-flex rounded-full border border-(--accent)/20 bg-(--accent)/10 px-3 py-1 text-xs font-bold text-(--accent)">
-            Version {selected.version}
-          </div>
-
-          <h4 className="text-lg font-bold text-white">{selected.title}</h4>
-
-          <p className="mt-1 text-sm leading-relaxed text-slate-400">
-            {selected.description}
-          </p>
-        </div>
-
-        <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-          {selected.items.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--accent)"
-              />
-
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <ProjectVersionHistory versions={versionHistory} />;
 }
 
 export default function Page({
@@ -164,7 +95,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS + Android"
       heroScreenshots={[LogiqoHomeView_iOS, LogiqoHomeView_Android]}
-      subtle={<>A growing collection of logic, word, card, and strategy games built for quick sessions or daily play.</>}
+      showcasePreviewTitle="Challenge Your Mind"
+      showcasePreviewDescription="logic puzzles, strategy games, and multiplayer fun"
+      subtle={
+        <>
+          A growing collection of logic, word, card, and strategy games built
+          for quick sessions or daily play.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -201,15 +139,13 @@ export default function Page({
       description={
         <div className="space-y-4 leading-relaxed">
           <p>
-            <strong>
-              Sharpen your mind with puzzles, word games, classic strategy
-              games, and card games, all in one app.
-            </strong>
+            <strong className="text-(--accent)">Logiqo</strong> sharpens your
+            mind with puzzles, word games, classic strategy games, and card
+            games, all in one app.
           </p>
 
           <p>
-            <span className="font-semibold text-(--accent)">Logiqo</span>{" "}
-            brings together quick brain teasers, daily challenges, timeless
+            It brings together quick brain teasers, daily challenges, timeless
             board games, and familiar card games in a modern design built for
             focused play.
           </p>
@@ -228,15 +164,15 @@ export default function Page({
           </p>
 
           <p>
-            Whether you want a quick puzzle, a classic strategy match, or a
-            card table with friends, Logiqo is built to be your pocket logic
+            Whether you want a quick puzzle, a classic strategy match, or a card
+            table with friends, <strong className="text-(--accent)">Logiqo</strong> is built to be your pocket logic
             playground.
           </p>
 
           <WhatsNewSection />
         </div>
       }
-      featureTitle="Highlights"
+      featureTitle="Features"
       features={[
         <>
           <strong className="text-slate-100">
@@ -246,9 +182,7 @@ export default function Page({
           Poker, and much more.
         </>,
         <>
-          <strong className="text-slate-100">
-            Multiple ways to play:
-          </strong>{" "}
+          <strong className="text-slate-100">Multiple ways to play:</strong>{" "}
           Solo CPU matches, local pass-and-play, online multiplayer, and Nearby
           Play for supported games.
         </>,
@@ -259,10 +193,8 @@ export default function Page({
           Take on fresh challenges and build your streak over time.
         </>,
         <>
-          <strong className="text-slate-100">
-            Save &amp; continue:
-          </strong>{" "}
-          Leave a game and pick up right where you left off.
+          <strong className="text-slate-100">Save &amp; continue:</strong> Leave
+          a game and pick up right where you left off.
         </>,
         <>
           <strong className="text-slate-100">
@@ -284,8 +216,8 @@ export default function Page({
           skills.
         </>,
         <>
-          <strong className="text-slate-100">Helpful hints:</strong>{" "}
-          Get a nudge when you need help without taking over the game.
+          <strong className="text-slate-100">Helpful hints:</strong> Get a nudge
+          when you need help without taking over the game.
         </>,
         <>
           <strong className="text-slate-100">

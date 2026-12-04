@@ -48,7 +48,14 @@ export default function Page({
       layoutVariant="showcase"
       platformLabel="iOS + Android"
       heroScreenshots={[HomeView_iOS, HomeView_Android]}
-      subtle={<>Explore creatures, build collections, and browse game and national dexes on iOS and Android.</>}
+      showcasePreviewTitle="Your Ultimate Creature Companion"
+      showcasePreviewDescription="explore creatures, build teams, and track your collections"
+      subtle={
+        <>
+          Explore creatures, build collections, and browse game and national
+          dexes on iOS and Android.
+        </>
+      }
       showArrows={showArrows}
       nextSlide={nextSlide}
       prevSlide={prevSlide}
@@ -76,18 +83,17 @@ export default function Page({
       description={
         <div className="leading-relaxed space-y-3">
           <p>
-            <strong>
-              <span className="text-var(--accent)">CreatureRealm</span>
-            </strong>{" "}
-            is your all-in-one companion for exploring creatures across your favorite
-            games. Start with a beautifully crafted Pokédex experience—complete with
-            detailed stats, evolutions, move data, weaknesses, and game-specific dex
-            filters—and expand into future realms like Palworld, Animal Crossing, and
-            more.
+            <strong className="text-(--accent)">CreatureRealm</strong> is your
+            all-in-one companion for exploring creatures across your favorite
+            games. Start with a beautifully crafted Pokédex experience—complete
+            with detailed stats, evolutions, move data, weaknesses, and
+            game-specific dex filters—and expand into future realms like
+            Palworld, Animal Crossing, and more.
           </p>
+
           <p>
-            Track your collections, view shiny and alternate forms, build teams, and
-            discover everything you need in one smooth, modern app.
+            Track your collections, view shiny and alternate forms, build teams,
+            and discover everything you need in one smooth, modern app.
           </p>
         </div>
       }
@@ -97,37 +103,54 @@ export default function Page({
           <strong className="text-slate-100">
             Complete Pokédex with game-specific filters:
           </strong>{" "}
-          Browse regional and national dexes with filters that respect each game’s
-          version groups and numbering.
+          Browse regional and national dexes with filters that respect each
+          game’s version groups and numbering.
         </>,
         <>
           <strong className="text-slate-100">Detailed creature pages:</strong>{" "}
-          Stats, evolutions, move data, type matchups, encounter locations, and per-game
-          context all in one place.
+          Stats, evolutions, move data, type matchups, encounter locations, and
+          per-game context all in one place.
         </>,
         <>
           <strong className="text-slate-100">
             Per-game completion tracking (caught, shiny, alpha):
           </strong>{" "}
-          Log what you’ve caught in each title, including shinies and special variants.
+          Log what you’ve caught in each title, including shinies and special
+          variants.
         </>,
         <>
-          <strong className="text-slate-100">Designed for completionists:</strong>{" "}
-          Progress bars for caught, shiny, and alpha completion per game make full dex
-          runs more visual, satisfying, and easy to track—whether you play casually or
-          aim for 100%.
+          <strong className="text-slate-100">
+            Designed for completionists:
+          </strong>{" "}
+          Progress bars for caught, shiny, and alpha completion per game make
+          full dex runs more visual, satisfying, and easy to track—whether you
+          play casually or aim for 100%.
         </>,
         <>
-          <strong className="text-slate-100">More universes coming soon:</strong>{" "}
-          CreatureRealm is built to support multiple creature franchises, not just one.
-          New realms will expand the app beyond Pokémon into worlds like Palworld,
-          Animal Crossing, and more.
+          <strong className="text-slate-100">
+            More universes coming soon:
+          </strong>{" "}
+          <strong className="text-(--accent)">CreatureRealm</strong> is built to support multiple creature franchises, not
+          just one. New realms will expand the app beyond Pokémon into worlds
+          like Palworld, Animal Crossing, and more.
         </>,
       ]}
       builtWith={[
-        { src: AppImages.githubLight, alt: "GitHub", href: "https://github.com/devzano" },
-        { src: AppImages.xcode, alt: "Xcode", href: "https://developer.apple.com/xcode/" },
-        { src: AppImages.swiftui, alt: "SwiftUI", href: "https://developer.apple.com/xcode/swiftui/" },
+        {
+          src: AppImages.githubLight,
+          alt: "GitHub",
+          href: "https://github.com/devzano",
+        },
+        {
+          src: AppImages.vs,
+          alt: "Visual Studio",
+          href: "https://visualstudio.microsoft.com/",
+        },
+        {
+          src: AppImages.expo,
+          alt: "Expo",
+          href: "https://expo.dev/",
+        },
         {
           src: AppImages.termsConditions,
           alt: "Terms",

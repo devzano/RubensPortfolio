@@ -100,6 +100,26 @@ export default function Home() {
       desc: "DRI fundraising charity fishing event.",
       icon: AppImages.sunshineKeyWestChallenge,
     },
+    {
+      title: "YieldLens",
+      href: "/yieldlens",
+      desc: "AdMob reporting and setup companion for app publishers.",
+      icon: AppImages.yieldlens,
+    },
+    {
+      title: "StopHop",
+      href: "/stophop",
+      desc: "Delivery route planning and package tracking for drivers.",
+      icon: AppImages.stopHop,
+    },
+  ] as const;
+
+  const showcaseItems = [
+    ...cards,
+    {
+      title: "Vellum",
+      icon: AppImages.vellum,
+    },
   ] as const;
 
   return (
@@ -142,11 +162,11 @@ export default function Home() {
                   </a>
 
                   <GetInTouchCTA />
-                  <ProjectsMenuCTA items={cards} />
+                  <ProjectsMenuCTA items={showcaseItems} />
                 </div>
               </div>
 
-              <HeroVisual items={cards} />
+              <HeroVisual items={cards} phoneItems={showcaseItems} />
             </div>
           </section>
         </main>

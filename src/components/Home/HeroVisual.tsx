@@ -1,6 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type WheelEvent,
+} from "react";
 import Link from "next/link";
 import Image, { StaticImageData } from "next/image";
 import { ExternalLink } from "lucide-react";
@@ -11,22 +18,110 @@ export type HeroItem = {
   icon?: StaticImageData | string;
 };
 
-export default function HeroVisual({ items }: { items: readonly HeroItem[]; }) {
+type HeroPhoneItem = Omit<HeroItem, "href"> & {
+  href?: string;
+};
+
+const AUTO_ADVANCE_MS = 2000;
+const MANUAL_PAUSE_MS = 8000;
+const WHEEL_IDLE_MS = 800;
+
+export default function HeroVisual({
+  items,
+  phoneItems = items,
+}: {
+  items: readonly HeroItem[];
+  phoneItems?: readonly HeroPhoneItem[];
+}) {
   const cards = items;
 
+  const phonePages = useMemo(
+    () => [phoneItems.slice(0, 9), phoneItems.slice(9)].filter((page) => page.length > 0),
+    [phoneItems]
+  );
+
   const webItems = [
-    cards.find((c) => c.title.toLowerCase() === "watchlistr"),
-    cards.find((c) => c.title.toLowerCase() === "manzanos popshop"),
+    cards.find((card) => card.title.toLowerCase() === "watchlistr"),
+    cards.find((card) => card.title.toLowerCase() === "manzanos popshop"),
   ].filter(Boolean) as HeroItem[];
 
-  const webConfig: Record<string, { url: string; href: string; }> = {
-    "watchlistr": { url: "watchlistr.app", href: "/watchlistr-web" },
-    "manzanos popshop": { url: "manzanospopshop.com", href: "/mps-web" },
+  const webConfig: Record<string, { url: string; href: string }> = {
+    watchlistr: { url: "watchlistr.app", href: "/watchlistr-web" },
+    "manzanos popshop": {
+      url: "manzanospopshop.com",
+      href: "/mps-web",
+    },
   };
 
+  const [activeItem, setActiveItem] = useState(webConfig.watchlistr);
+  const [phonePage, setPhonePage] = useState(0);
+  const [phoneCycleKey, setPhoneCycleKey] = useState(0);
+  const [autoAdvanceDelay, setAutoAdvanceDelay] = useState(AUTO_ADVANCE_MS);
+  const [activePhoneApp, setActivePhoneApp] = useState<string>(phoneItems[0]?.title ?? "Apps");
+  const wheelLocked = useRef(false);
+  const wheelReleaseTimer = useRef<number | null>(null);
 
-  const [activeItem, setActiveItem] = useState(webConfig["watchlistr"]);
-  const [activePhoneApp, setActivePhoneApp] = useState<string>(cards[0]?.title ?? "Apps");
+  useEffect(() => {
+    if (phonePages.length < 2) return;
+
+    const timeout = window.setTimeout(() => {
+      setPhonePage((current) => (current + 1) % phonePages.length);
+      setAutoAdvanceDelay(AUTO_ADVANCE_MS);
+    }, autoAdvanceDelay);
+
+    return () => window.clearTimeout(timeout);
+  }, [autoAdvanceDelay, phoneCycleKey, phonePage, phonePages.length]);
+
+  useEffect(
+    () => () => {
+      if (wheelReleaseTimer.current !== null) {
+        window.clearTimeout(wheelReleaseTimer.current);
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    setActivePhoneApp(phonePages[phonePage]?.[0]?.title ?? "Apps");
+  }, [phonePage, phonePages]);
+
+  const registerManualNavigation = useCallback(() => {
+    setAutoAdvanceDelay(MANUAL_PAUSE_MS);
+    setPhoneCycleKey((current) => current + 1);
+  }, []);
+
+  const handlePhoneWheel = useCallback(
+    (event: WheelEvent<HTMLDivElement>) => {
+      if (phonePages.length < 2) return;
+
+      const delta =
+        Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+
+      if (Math.abs(delta) < 4) return;
+
+      event.preventDefault();
+
+      if (wheelReleaseTimer.current !== null) {
+        window.clearTimeout(wheelReleaseTimer.current);
+      }
+
+      wheelReleaseTimer.current = window.setTimeout(() => {
+        wheelLocked.current = false;
+        wheelReleaseTimer.current = null;
+      }, WHEEL_IDLE_MS);
+
+      if (wheelLocked.current) return;
+
+      wheelLocked.current = true;
+      registerManualNavigation();
+      setPhonePage((current) =>
+        delta > 0
+          ? (current + 1) % phonePages.length
+          : (current - 1 + phonePages.length) % phonePages.length
+      );
+    },
+    [phonePages.length, registerManualNavigation]
+  );
 
   const isPopShop = activeItem.url === "manzanospopshop.com";
 
@@ -68,7 +163,7 @@ export default function HeroVisual({ items }: { items: readonly HeroItem[]; }) {
         </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center gap-10 px-4 bg-linear-to-b from-transparent to-neutral-50/30 dark:to-neutral-950/20">
+      <div className="flex flex-1 items-center justify-center gap-10 bg-[radial-gradient(circle_at_60%_40%,rgba(59,130,246,0.18),transparent_40%),linear-gradient(145deg,#111827_0%,#0b1020_55%,#111827_100%)] px-4">
         {webItems.map((c) => {
           const config = webConfig[c.title.toLowerCase()];
           const isActive = activeItem.url === config.url;
@@ -79,7 +174,7 @@ export default function HeroVisual({ items }: { items: readonly HeroItem[]; }) {
               key={c.title}
               href={config.href}
               onMouseEnter={() => setActiveItem(config)}
-              className="flex flex-col items-center gap-3 group/icon"
+              className="group/icon flex flex-col items-center gap-3"
             >
               <div className="relative">
                 <div className={`absolute -inset-2 rounded-xl blur-lg transition-all duration-500 ${isActive ? isPopShopIcon ? "bg-white/25 opacity-100 scale-110" : "bg-blue-500/20 opacity-100 scale-110" : "opacity-0 scale-95"}`} />
@@ -100,7 +195,7 @@ export default function HeroVisual({ items }: { items: readonly HeroItem[]; }) {
                     style={isActive ? { borderColor: "var(--accent)" } : undefined}
                   />
                 ) : (
-                  <div className="h-[52px] w-[52px] bg-neutral-200 dark:bg-neutral-800 rounded-xl flex items-center justify-center">
+                  <div className="flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-neutral-800">
                     <span className="text-[10px] text-neutral-500 uppercase font-bold">{c.title[0]}</span>
                   </div>
                 )}
@@ -154,44 +249,112 @@ export default function HeroVisual({ items }: { items: readonly HeroItem[]; }) {
 
   const iPhoneModal = (
     <div
-      className="absolute right-6 bottom-6 z-30 h-[72%] w-[34%] transition-all duration-500 ease-out hover:-translate-y-1 hover:scale-[1.02] group/phone"
-      onMouseLeave={() => setActivePhoneApp(cards[0]?.title ?? "Apps")}
+      className="absolute right-6 bottom-5 z-30 h-[75%] w-[31%] overscroll-contain transition-all duration-500 ease-out hover:-translate-y-1 hover:scale-[1.02] group/phone"
+      onWheel={handlePhoneWheel}
+      onMouseLeave={() => {
+        setActivePhoneApp(phonePages[phonePage]?.[0]?.title ?? "Apps");
+      }}
     >
-      <div className="absolute -inset-5 rounded-[3rem] bg-blue-500/15 blur-3xl opacity-70 transition-all duration-500 group-hover/phone:opacity-100 group-hover/phone:scale-105" />
+      <div className="absolute -inset-5 rounded-[2.25rem] bg-blue-500/15 blur-3xl opacity-70 transition-all duration-500 group-hover/phone:opacity-100 group-hover/phone:scale-105" />
 
-      <div className="relative h-full w-full rounded-[2.75rem] bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-neutral-800 shadow-[0_20px_50px_rgba(0,0,0,0.2),0_0_30px_rgba(59,130,246,0.10)] p-3 overflow-hidden backdrop-blur-2xl transition-shadow duration-500 group-hover/phone:shadow-[0_22px_55px_rgba(0,0,0,0.24),0_0_40px_rgba(59,130,246,0.16)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(59,130,246,0.10),transparent_34%)] pointer-events-none" />
+      <div className="relative h-full w-full rounded-[2rem] border border-neutral-700/90 bg-neutral-950 p-[3px] shadow-[0_20px_50px_rgba(0,0,0,0.28),0_0_30px_rgba(59,130,246,0.10)] ring-1 ring-white/10 transition-shadow duration-500 group-hover/phone:shadow-[0_22px_55px_rgba(0,0,0,0.32),0_0_40px_rgba(59,130,246,0.16)]">
+        <span className="pointer-events-none absolute -left-[3px] top-[24%] h-7 w-[2px] rounded-l-full bg-neutral-700" />
+        <span className="pointer-events-none absolute -left-[3px] top-[37%] h-10 w-[2px] rounded-l-full bg-neutral-700" />
+        <span className="pointer-events-none absolute -right-[3px] top-[31%] h-12 w-[2px] rounded-r-full bg-neutral-700" />
 
-        <div className="relative h-7 w-full flex justify-center items-start pt-1">
-          <div className="relative h-5 min-w-20 max-w-32 px-4 rounded-full bg-neutral-900 dark:bg-neutral-800 ring-1 ring-white/5 shadow-[0_2px_8px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-300 group-hover/phone:min-w-24">
-            <span className="relative text-[10px] font-semibold tracking-tight text-white/80 truncate max-w-[90px] transition-all duration-300">
-              {activePhoneApp}
-            </span>
+        <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-[radial-gradient(circle_at_60%_40%,rgba(59,130,246,0.18),transparent_40%),linear-gradient(145deg,#111827_0%,#0b1020_55%,#111827_100%)] p-3 backdrop-blur-2xl">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(59,130,246,0.12),transparent_34%)]" />
+
+          <div className="relative flex h-7 w-full items-start justify-center pt-1">
+            <div className="relative flex h-5 min-w-16 max-w-28 items-center justify-center rounded-full bg-neutral-950 px-3 shadow-[0_2px_8px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 group-hover/phone:min-w-20">
+              <span className="relative max-w-[76px] truncate text-[10px] font-semibold tracking-tight text-white/80 transition-all duration-300">
+                {activePhoneApp}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <div className="relative grid grid-cols-3 gap-2.5 px-2 mt-2">
-          {cards.slice(0, 12).map((c) => (
-            <Link
-              key={c.title}
-              href={c.href}
-              onMouseEnter={() => setActivePhoneApp(c.title)}
-              onFocus={() => setActivePhoneApp(c.title)}
-              className="aspect-square flex items-center justify-center transition-all duration-300 hover:scale-110 hover:drop-shadow-lg active:scale-95 group/phone-icon"
+          <div className="relative mt-2 overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+              style={{ transform: `translateX(-${phonePage * 100}%)` }}
             >
-              {c.icon ? (
-                <span className="relative grid place-items-center">
-                  <span className="absolute -inset-1 rounded-xl bg-blue-500/0 blur-md transition-opacity duration-300 group-hover/phone-icon:bg-blue-500/15" />
-                  <Image src={c.icon} alt="" width={30} height={30} className="relative rounded-lg shadow-sm transition-shadow duration-300 group-hover/phone-icon:shadow-[0_0_14px_rgba(59,130,246,0.18)]" />
-                </span>
-              ) : (
-                <div className="h-6 w-6" />
-              )}
-            </Link>
-          ))}
-        </div>
+              {phonePages.map((page, pageIndex) => (
+                <div
+                  key={pageIndex}
+                  className="grid min-w-full grid-cols-3 content-start gap-2 px-1.5 sm:gap-2.5 sm:px-2"
+                  aria-hidden={phonePage !== pageIndex}
+                >
+                  {page.map((c) => {
+                    const icon = c.icon ? (
+                      <span className="relative grid place-items-center">
+                        <span className="absolute -inset-1 rounded-xl bg-blue-500/0 blur-md transition-opacity duration-300 group-hover/phone-icon:bg-blue-500/15" />
+                        <Image
+                          src={c.icon}
+                          alt=""
+                          width={30}
+                          height={30}
+                          className="relative h-6 w-6 rounded-lg shadow-sm transition-shadow duration-300 group-hover/phone-icon:shadow-[0_0_14px_rgba(59,130,246,0.18)] sm:h-[30px] sm:w-[30px]"
+                        />
+                      </span>
+                    ) : (
+                      <span className="h-6 w-6" />
+                    );
 
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-2.5 h-1.5 w-20 rounded-full bg-neutral-300 dark:bg-neutral-700" />
+                    const className =
+                      "aspect-square flex items-center justify-center transition-all duration-300 hover:scale-110 hover:drop-shadow-lg active:scale-95 group/phone-icon";
+
+                    return c.href ? (
+                      <Link
+                        key={c.title}
+                        href={c.href}
+                        aria-label={c.title}
+                        onMouseEnter={() => setActivePhoneApp(c.title)}
+                        onFocus={() => setActivePhoneApp(c.title)}
+                        className={className}
+                        tabIndex={phonePage === pageIndex ? 0 : -1}
+                      >
+                        {icon}
+                      </Link>
+                    ) : (
+                      <span
+                        key={c.title}
+                        onMouseEnter={() => setActivePhoneApp(c.title)}
+                        className={className}
+                        aria-label={c.title}
+                      >
+                        {icon}
+                      </span>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {phonePages.length > 1 ? (
+            <div className="absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-1.5">
+              {phonePages.map((_, pageIndex) => (
+                <button
+                  key={pageIndex}
+                  type="button"
+                  aria-label={`Show app page ${pageIndex + 1}`}
+                  aria-current={phonePage === pageIndex ? "page" : undefined}
+                  onClick={() => {
+                    setPhonePage(pageIndex);
+                    registerManualNavigation();
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    phonePage === pageIndex
+                      ? "w-4 bg-blue-500 dark:bg-blue-400"
+                      : "w-1.5 bg-neutral-300 hover:bg-neutral-400 dark:bg-neutral-700 dark:hover:bg-neutral-600"
+                  }`}
+                />
+              ))}
+            </div>
+          ) : null}
+
+          <div className="absolute bottom-2.5 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-neutral-900/70 dark:bg-white/70" />
+        </div>
       </div>
     </div>
   );

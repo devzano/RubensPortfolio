@@ -1,103 +1,138 @@
-import Image from "next/image";
-import Link from "next/link";
-import AppImages from "@/constants/images";
+"use client";
 
-const features = [
-  "Secure Google AdMob account connection",
-  "Publisher, app, and ad-unit inventory",
-  "Network and mediation reporting",
-  "Estimated earnings, impressions, clicks, eCPM, CTR, and match rate",
-  "Optional AdMob app and ad-unit setup tools",
-  "CSV export and local saved report filters",
-  "Disconnect and account deletion controls",
+import React from "react";
+import { useRouter } from "next/navigation";
+import { BarChart3, Database, FileDown, ShieldCheck } from "lucide-react";
+import type { SlideNavProps } from "@/types/types";
+import AppImages from "@/constants/images";
+import ProjectPage from "@/components/Projects/ProjectsPage";
+
+const previewFeatures = [
+  { icon: BarChart3, label: "Revenue reporting" },
+  { icon: Database, label: "Apps and ad units" },
+  { icon: ShieldCheck, label: "Secure Google access" },
+  { icon: FileDown, label: "CSV report export" },
 ];
 
-export default function YieldLensPage() {
+export default function YieldLensPage({
+  showArrows = false,
+  nextSlide,
+  prevSlide,
+}: SlideNavProps) {
+  const router = useRouter();
+
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 pb-16 pt-28 text-slate-100 sm:px-6 lg:px-8">
-      <section className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-        <div className="flex flex-col items-start gap-7">
-          <Image
-            src={AppImages.yieldlens}
-            alt="YieldLens app icon"
-            width={92}
-            height={92}
-            priority
-            className="rounded-3xl border border-white/10 bg-white/5 shadow-2xl shadow-black/30"
-          />
-          <div className="space-y-5">
-            <h1 className="max-w-2xl text-5xl font-black tracking-tight text-white sm:text-6xl">
-              YieldLens
-            </h1>
-            <p className="max-w-2xl text-xl leading-8 text-slate-300">
-              A reporting and setup companion for app publishers who want a clearer view of Google
-              AdMob earnings, inventory, mediation performance, apps, and ad units.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/yieldlens/privacy"
-              className="rounded-full bg-[color:var(--accent)] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5"
+    <ProjectPage
+      layoutVariant="showcase"
+      platformLabel="iOS + Android"
+      showcasePreviewTitle="AdMob Reporting and Setup"
+      showcasePreviewDescription="Independent app. Not affiliated with Google."
+      showcasePreview={
+        <div className="grid gap-3 sm:grid-cols-2">
+          {previewFeatures.map(({ icon: Icon, label }) => (
+            <div
+              key={label}
+              className="flex min-h-28 flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm font-semibold text-slate-200"
             >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/yieldlens/terms"
-              className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-slate-100 shadow-lg shadow-black/20 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/25"
-            >
-              Terms
-            </Link>
-            <a
-              href="mailto:rmanzano.se@gmail.com"
-              className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-slate-100 shadow-lg shadow-black/20 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/25"
-            >
-              Contact Support
-            </a>
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-2xl shadow-black/30 ring-1 ring-white/10 backdrop-blur-md">
-          <div className="rounded-2xl border border-emerald-300/20 bg-[#0B1210] p-6">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold text-emerald-200">AdMob reporting and setup</p>
-                <p className="mt-1 text-sm text-slate-400">Independent app. Not affiliated with Google.</p>
-              </div>
-              <span className="rounded-full bg-emerald-300/10 px-3 py-1 text-xs font-bold text-emerald-200">
-                OAuth
-              </span>
+              <Icon className="text-(--accent)" aria-hidden="true" size={24} />
+              <span>{label}</span>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {features.map((feature) => (
-                <div
-                  key={feature}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm leading-6 text-slate-200"
-                >
-                  {feature}
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
-
-      <section className="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 leading-7 text-slate-300 shadow-xl shadow-black/20">
-        <h2 className="mb-3 text-2xl font-bold text-white">How YieldLens uses Google data</h2>
-        <p>
-          YieldLens requests basic Google profile information and the{" "}
-          <code className="rounded bg-black/30 px-1.5 py-0.5 text-emerald-200">
-            admob.readonly
-          </code>{" "}
-          scope so connected users can view their own AdMob publisher details, apps, ad units, and
-          requested reports. It may also request the{" "}
-          <code className="rounded bg-black/30 px-1.5 py-0.5 text-emerald-200">
-            admob.monetization
-          </code>{" "}
-          scope so users can create AdMob apps and ad units from setup tools they submit.
-          YieldLens does not manage AdMob payments, campaigns, account ownership, or unrelated
-          Google services.
-        </p>
-      </section>
-    </main>
+      }
+      subtle={
+        <>
+          A reporting and setup companion for publishers who want a clearer
+          view of Google AdMob earnings, inventory, mediation performance,
+          apps, and ad units.
+        </>
+      }
+      showArrows={showArrows}
+      nextSlide={nextSlide}
+      prevSlide={prevSlide}
+      appName="YieldLens"
+      title="YieldLens"
+      icon={AppImages.yieldlens}
+      iconAlt="YieldLens app icon"
+      screenshots={[]}
+      actions={({ openFeedback }) => [
+        {
+          label: "Privacy Policy",
+          href: "/yieldlens/privacy",
+          variant: "primary",
+        },
+        {
+          label: "Terms",
+          href: "/yieldlens/terms",
+          variant: "secondary",
+        },
+        {
+          label: "Send Feedback",
+          onClick: openFeedback,
+          variant: "secondary",
+        },
+      ]}
+      description={
+        <div className="space-y-4 leading-relaxed">
+          <p>
+            <strong className="text-(--accent)">YieldLens</strong> gives app
+            publishers one focused place to review AdMob earnings, inventory,
+            mediation performance, apps, and ad units.
+          </p>
+          <p>
+            It requests basic Google profile information and the{" "}
+            <code className="rounded bg-black/30 px-1.5 py-0.5 text-(--accent-light)">
+              admob.readonly
+            </code>{" "}
+            scope so connected users can view their own publisher details and
+            reports. Optional setup tools use the{" "}
+            <code className="rounded bg-black/30 px-1.5 py-0.5 text-(--accent-light)">
+              admob.monetization
+            </code>{" "}
+            scope only when a user creates an AdMob app or ad unit.
+          </p>
+          <p>
+            YieldLens does not manage payments, campaigns, account ownership,
+            or unrelated Google services.
+          </p>
+        </div>
+      }
+      features={[
+        <><strong className="text-slate-100">Secure connection:</strong> Connect a Google AdMob account through Google authorization.</>,
+        <><strong className="text-slate-100">Inventory:</strong> Review publisher, app, and ad-unit details.</>,
+        <><strong className="text-slate-100">Reporting:</strong> Explore network and mediation performance.</>,
+        <><strong className="text-slate-100">Core metrics:</strong> Track estimated earnings, impressions, clicks, eCPM, CTR, and match rate.</>,
+        <><strong className="text-slate-100">Setup tools:</strong> Optionally create AdMob apps and ad units.</>,
+        <><strong className="text-slate-100">Exports:</strong> Export CSV reports and save report filters locally.</>,
+        <><strong className="text-slate-100">Account controls:</strong> Disconnect or delete the connected account at any time.</>,
+      ]}
+      builtWith={[
+        {
+          src: AppImages.expo,
+          alt: "Expo",
+          href: "https://expo.dev/",
+        },
+        {
+          src: AppImages.reactnative,
+          alt: "React Native",
+          href: "https://reactnative.dev/",
+        },
+        {
+          src: AppImages.firebase,
+          alt: "Firebase",
+          href: "https://firebase.google.com/",
+        },
+        {
+          src: AppImages.termsConditions,
+          alt: "Terms",
+          onClick: () => router.push("/yieldlens/terms"),
+        },
+        {
+          src: AppImages.privacyPolicy,
+          alt: "Privacy",
+          onClick: () => router.push("/yieldlens/privacy"),
+        },
+      ]}
+    />
   );
 }

@@ -60,6 +60,7 @@ export type ProjectPageProps = {
   platformLabel?: string;
   showcasePreviewTitle?: string;
   showcasePreviewDescription?: string;
+  showcasePreview?: React.ReactNode;
   secondaryActionTitle?: string;
   secondaryActionDescription?: React.ReactNode;
   galleryDescription?: string;
@@ -157,6 +158,7 @@ export default function ProjectPage({
   platformLabel,
   showcasePreviewTitle,
   showcasePreviewDescription,
+  showcasePreview,
   secondaryActionTitle = "More Ways To Explore",
   secondaryActionDescription,
   galleryDescription,
@@ -364,27 +366,29 @@ export default function ProjectPage({
                 </span>
               </div>
 
-              <ScreenshotGridRotator
-                images={previewScreenshots}
-                intervalMs={6000}
-                variant={isWebPreview ? "web" : "app"}
-                cols={{
-                  mobile: previewColumnCount,
-                  desktop: previewColumnCount,
-                }}
-                aspect={screenshotProps?.aspect ?? "9/19"}
-                webAspect={screenshotProps?.webAspect ?? "16/9"}
-                fit={screenshotProps?.fit}
-                objectPosition={screenshotProps?.objectPosition}
-                sizes="(max-width: 1024px) 42vw, 220px"
-                webSizes="(max-width: 1024px) 90vw, 520px"
-                deferUntilMounted
-                className={
-                  !isWebPreview && previewColumnCount === 1
-                    ? "max-w-[240px]"
-                    : ""
-                }
-              />
+              {showcasePreview ?? (
+                <ScreenshotGridRotator
+                  images={previewScreenshots}
+                  intervalMs={6000}
+                  variant={isWebPreview ? "web" : "app"}
+                  cols={{
+                    mobile: previewColumnCount,
+                    desktop: previewColumnCount,
+                  }}
+                  aspect={screenshotProps?.aspect ?? "9/19"}
+                  webAspect={screenshotProps?.webAspect ?? "16/9"}
+                  fit={screenshotProps?.fit}
+                  objectPosition={screenshotProps?.objectPosition}
+                  sizes="(max-width: 1024px) 42vw, 220px"
+                  webSizes="(max-width: 1024px) 90vw, 520px"
+                  deferUntilMounted
+                  className={
+                    !isWebPreview && previewColumnCount === 1
+                      ? "max-w-[240px]"
+                      : ""
+                  }
+                />
+              )}
             </div>
           </div>
         </section>
@@ -429,35 +433,37 @@ export default function ProjectPage({
 
         {/* Screenshots */}
 
-        <section className="mt-10">
-          <div className="mb-5">
-            <h2 className="text-3xl font-bold text-white">
-              Inside <span className="text-(--accent)">{title}</span>
-            </h2>
+        {screenshots.length > 0 && (
+          <section className="mt-10">
+            <div className="mb-5">
+              <h2 className="text-3xl font-bold text-white">
+                Inside <span className="text-(--accent)">{title}</span>
+              </h2>
 
-            {/* <p className="mt-2 text-slate-300">
+              {/* <p className="mt-2 text-slate-300">
               {galleryDescription ??
                 `explore the ${resolvedPlatformLabel} experience`}
             </p> */}
-          </div>
-
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl shadow-black/30 ring-1 ring-white/10 backdrop-blur-md">
-            <div className="rounded-2xl border border-white/10 bg-black/30 p-4 shadow-inner">
-              <ScreenshotGridRotator
-                images={screenshots}
-                intervalMs={4000}
-                cols={{
-                  mobile: 2,
-                  desktop: 4,
-                }}
-                aspect="9/19"
-                sizes="(max-width: 768px) 45vw, (max-width: 1024px) 25vw, 240px"
-                deferUntilMounted
-                {...screenshotProps}
-              />
             </div>
-          </div>
-        </section>
+
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl shadow-black/30 ring-1 ring-white/10 backdrop-blur-md">
+              <div className="rounded-2xl border border-white/10 bg-black/30 p-4 shadow-inner">
+                <ScreenshotGridRotator
+                  images={screenshots}
+                  intervalMs={4000}
+                  cols={{
+                    mobile: 2,
+                    desktop: 4,
+                  }}
+                  aspect="9/19"
+                  sizes="(max-width: 768px) 45vw, (max-width: 1024px) 25vw, 240px"
+                  deferUntilMounted
+                  {...screenshotProps}
+                />
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Features */}
 

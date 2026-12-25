@@ -361,7 +361,7 @@ export default function ProjectPage({
                   </p>
                 </div>
 
-                <span className="rounded-full bg-(--accent-soft) px-3 py-1 text-xs font-bold text-(--accent-light)">
+                <span className="shrink-0 rounded-full bg-cyan-300/10 px-3 py-1 text-xs font-bold text-(--accent-light)">
                   {resolvedPlatformLabel}
                 </span>
               </div>

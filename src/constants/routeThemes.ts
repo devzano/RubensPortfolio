@@ -42,6 +42,12 @@ export const ROUTE_THEMES: ThemeConfig[] = [
     lockAccent: true,
   },
   {
+    match: (pathname) => pathname.startsWith("/vellum"),
+    icon: AppImages.vellum,
+    accent: "#D8B98B",
+    lockAccent: true,
+  },
+  {
     match: (pathname) => pathname.startsWith("/mps-mobile") || pathname.startsWith("/mps-web"),
     icon: AppImages.manzanosPopShop,
     accent: "#5C5F5E",

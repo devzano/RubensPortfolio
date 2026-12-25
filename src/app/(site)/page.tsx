@@ -118,6 +118,8 @@ export default function Home() {
     ...cards,
     {
       title: "Vellum",
+      href: "/vellum",
+      desc: "Collaborative travel planning with itineraries, maps, and shared trips.",
       icon: AppImages.vellum,
     },
   ] as const;

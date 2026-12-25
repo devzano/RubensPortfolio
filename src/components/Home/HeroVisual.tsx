@@ -273,15 +273,19 @@ export default function HeroVisual({
             </div>
           </div>
 
-          <div className="relative mt-2 overflow-hidden">
+          <div className="relative mt-2 h-[calc(100%-5.25rem)] overflow-hidden">
             <div
-              className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+              className="flex h-full transition-transform duration-500 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${phonePage * 100}%)` }}
             >
               {phonePages.map((page, pageIndex) => (
                 <div
                   key={pageIndex}
-                  className="grid min-w-full grid-cols-3 content-start gap-2 px-1.5 sm:gap-2.5 sm:px-2"
+                  className="grid min-w-full self-start grid-cols-3 px-1.5 sm:px-2"
+                  style={{
+                    gridTemplateRows: `repeat(${Math.ceil(page.length / 3)}, minmax(0, 1fr))`,
+                    height: `${(Math.ceil(page.length / 3) / 3) * 100}%`,
+                  }}
                   aria-hidden={phonePage !== pageIndex}
                 >
                   {page.map((c) => {

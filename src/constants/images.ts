@@ -50,6 +50,7 @@ import SwitftUILogo from "@/assets/CodingLogos/swiftui.png";
 import SwitftUIORGLogo from "@/assets/CodingLogos/swift_orange.png";
 import CoreDataLogo from "@/assets/CodingLogos/coredata.png";
 import FirebaseLogo from "@/assets/CodingLogos/firebase.png";
+import SupabaseLogo from "@/assets/CodingLogos/supabase.png";
 import ExpoLogo from "@/assets/CodingLogos/expodevinv.png";
 import ReactLogo from "@/assets/CodingLogos/react.png";
 import ReactNativeLogo from "@/assets/CodingLogos/reactnative.png";
@@ -114,6 +115,7 @@ const AppImages = {
   swiftuiOrange: SwitftUIORGLogo as Img,
   coredata: CoreDataLogo as Img,
   firebase: FirebaseLogo as Img,
+  supabase: SupabaseLogo as Img,
   expo: ExpoLogo as Img,
   react: ReactLogo as Img,
   reactnative: ReactNativeLogo as Img,

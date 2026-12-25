@@ -9,12 +9,12 @@ import ProjectVersionHistory from "@/components/Projects/ProjectVersionHistory";
 // MARK: - Screenshots
 
 // import OnboardingView from "@/components/Projects/Vellum/Screenshots/Vellum_OnboardingView.png";
-import HomeView from "@/components/Projects/Vellum/Screenshots/Vellum_HomeView.png";
+import HomeView from "@/components/Projects/Vellum/Screenshots/Vellum_HomeView.jpeg";
 // import ExploreView from "@/components/Projects/Vellum/Screenshots/Vellum_ExploreView.png";
 // import PlaceDetailsView from "@/components/Projects/Vellum/Screenshots/Vellum_PlaceDetailsView.png";
-import TripDetailsView from "@/components/Projects/Vellum/Screenshots/Vellum_TripDetailsView.png";
+import TripDetailsView from "@/components/Projects/Vellum/Screenshots/Vellum_TripDetailsView.jpeg";
 // import ItineraryView from "@/components/Projects/Vellum/Screenshots/Vellum_ItineraryView.png";
-import GlobeView from "@/components/Projects/Vellum/Screenshots/Vellum_GlobeView.png";
+import GlobeView from "@/components/Projects/Vellum/Screenshots/Vellum_GlobeView.jpeg";
 // import ProfileView from "@/components/Projects/Vellum/Screenshots/Vellum_ProfileView.png";
 
 const screenshots = [

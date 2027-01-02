@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type TouchEvent,
   type WheelEvent,
 } from "react";
 import Link from "next/link";
@@ -25,6 +26,7 @@ type HeroPhoneItem = Omit<HeroItem, "href"> & {
 const AUTO_ADVANCE_MS = 2000;
 const MANUAL_PAUSE_MS = 8000;
 const WHEEL_IDLE_MS = 800;
+const SWIPE_THRESHOLD_PX = 24;
 
 export default function HeroVisual({
   items,
@@ -60,6 +62,7 @@ export default function HeroVisual({
   const [activePhoneApp, setActivePhoneApp] = useState<string>(phoneItems[0]?.title ?? "Apps");
   const wheelLocked = useRef(false);
   const wheelReleaseTimer = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (phonePages.length < 2) return;
@@ -90,6 +93,14 @@ export default function HeroVisual({
     setPhoneCycleKey((current) => current + 1);
   }, []);
 
+  const stepPhonePage = useCallback(
+    (direction: 1 | -1) => {
+      registerManualNavigation();
+      setPhonePage((current) => (current + direction + phonePages.length) % phonePages.length);
+    },
+    [phonePages.length, registerManualNavigation]
+  );
+
   const handlePhoneWheel = useCallback(
     (event: WheelEvent<HTMLDivElement>) => {
       if (phonePages.length < 2) return;
@@ -113,14 +124,32 @@ export default function HeroVisual({
       if (wheelLocked.current) return;
 
       wheelLocked.current = true;
-      registerManualNavigation();
-      setPhonePage((current) =>
-        delta > 0
-          ? (current + 1) % phonePages.length
-          : (current - 1 + phonePages.length) % phonePages.length
-      );
+      stepPhonePage(delta > 0 ? 1 : -1);
     },
-    [phonePages.length, registerManualNavigation]
+    [phonePages.length, stepPhonePage]
+  );
+
+  const handlePhoneTouchStart = useCallback((event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStart.current =
+      event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+  }, []);
+
+  const handlePhoneTouchEnd = useCallback(
+    (event: TouchEvent<HTMLDivElement>) => {
+      const start = touchStart.current;
+      touchStart.current = null;
+      if (!start || phonePages.length < 2) return;
+
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - start.x;
+      const deltaY = touch.clientY - start.y;
+
+      if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+      stepPhonePage(deltaX < 0 ? 1 : -1);
+    },
+    [phonePages.length, stepPhonePage]
   );
 
   const isPopShop = activeItem.url === "manzanospopshop.com";
@@ -247,33 +276,41 @@ export default function HeroVisual({
     </Link>
   );
 
+  // Below a 31rem-wide stage the phone is too narrow for fixed sizes, so its contents
+  // scale with its own width (cqw). This keys off the stage, not the viewport, because
+  // the two-column layout also makes the stage small on ~1024px screens.
   const iPhoneModal = (
     <div
-      className="absolute right-6 bottom-5 z-30 h-[75%] w-[31%] overscroll-contain transition-all duration-500 ease-out hover:-translate-y-1 hover:scale-[1.02] group/phone"
+      className="@container/phone absolute right-3 bottom-3 z-30 h-[84%] w-[35%] @[31rem]/stage:right-6 @[31rem]/stage:bottom-5 @[31rem]/stage:h-[75%] @[31rem]/stage:w-[31%] touch-pan-y overscroll-contain transition-all duration-500 ease-out hover:-translate-y-1 hover:scale-[1.02] group/phone"
       onWheel={handlePhoneWheel}
+      onTouchStart={handlePhoneTouchStart}
+      onTouchEnd={handlePhoneTouchEnd}
+      onTouchCancel={() => {
+        touchStart.current = null;
+      }}
       onMouseLeave={() => {
         setActivePhoneApp(phonePages[phonePage]?.[0]?.title ?? "Apps");
       }}
     >
       <div className="absolute -inset-5 rounded-[2.25rem] bg-blue-500/15 blur-3xl opacity-70 transition-all duration-500 group-hover/phone:opacity-100 group-hover/phone:scale-105" />
 
-      <div className="relative h-full w-full rounded-[2rem] border border-neutral-700/90 bg-neutral-950 p-[3px] shadow-[0_20px_50px_rgba(0,0,0,0.28),0_0_30px_rgba(59,130,246,0.10)] ring-1 ring-white/10 transition-shadow duration-500 group-hover/phone:shadow-[0_22px_55px_rgba(0,0,0,0.32),0_0_40px_rgba(59,130,246,0.16)]">
-        <span className="pointer-events-none absolute -left-[3px] top-[24%] h-7 w-[2px] rounded-l-full bg-neutral-700" />
-        <span className="pointer-events-none absolute -left-[3px] top-[37%] h-10 w-[2px] rounded-l-full bg-neutral-700" />
-        <span className="pointer-events-none absolute -right-[3px] top-[31%] h-12 w-[2px] rounded-r-full bg-neutral-700" />
+      <div className="relative h-full w-full rounded-[min(2rem,20cqw)] @[31rem]/stage:rounded-[2rem] border border-neutral-700/90 bg-neutral-950 p-[3px] shadow-[0_20px_50px_rgba(0,0,0,0.28),0_0_30px_rgba(59,130,246,0.10)] ring-1 ring-white/10 transition-shadow duration-500 group-hover/phone:shadow-[0_22px_55px_rgba(0,0,0,0.32),0_0_40px_rgba(59,130,246,0.16)]">
+        <span className="pointer-events-none absolute -left-[3px] top-[24%] h-[17cqw] @[31rem]/stage:h-7 w-[2px] rounded-l-full bg-neutral-700" />
+        <span className="pointer-events-none absolute -left-[3px] top-[37%] h-[24cqw] @[31rem]/stage:h-10 w-[2px] rounded-l-full bg-neutral-700" />
+        <span className="pointer-events-none absolute -right-[3px] top-[31%] h-[29cqw] @[31rem]/stage:h-12 w-[2px] rounded-r-full bg-neutral-700" />
 
-        <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-[radial-gradient(circle_at_60%_40%,rgba(59,130,246,0.18),transparent_40%),linear-gradient(145deg,#111827_0%,#0b1020_55%,#111827_100%)] p-3 backdrop-blur-2xl">
+        <div className="relative h-full w-full overflow-hidden rounded-[calc(min(2rem,20cqw)-4px)] @[31rem]/stage:rounded-[1.75rem] bg-[radial-gradient(circle_at_60%_40%,rgba(59,130,246,0.18),transparent_40%),linear-gradient(145deg,#111827_0%,#0b1020_55%,#111827_100%)] p-[min(0.75rem,7cqw)] @[31rem]/stage:p-3 backdrop-blur-2xl">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(59,130,246,0.12),transparent_34%)]" />
 
-          <div className="relative flex h-7 w-full items-start justify-center pt-1">
-            <div className="relative flex h-5 min-w-16 max-w-28 items-center justify-center rounded-full bg-neutral-950 px-3 shadow-[0_2px_8px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 group-hover/phone:min-w-20">
-              <span className="relative max-w-[76px] truncate text-[10px] font-semibold tracking-tight text-white/80 transition-all duration-300">
+          <div className="relative flex h-[min(1.75rem,17cqw)] @[31rem]/stage:h-7 w-full items-start justify-center @[31rem]/stage:pt-1">
+            <div className="relative flex h-[min(1.25rem,15cqw)] min-w-[45cqw] max-w-full @[31rem]/stage:h-5 @[31rem]/stage:min-w-16 @[31rem]/stage:max-w-28 items-center justify-center rounded-full bg-neutral-950 px-[min(0.75rem,6cqw)] @[31rem]/stage:px-3 shadow-[0_2px_8px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 group-hover/phone:min-w-20">
+              <span className="relative max-w-full truncate text-[clamp(8px,8.5cqw,10px)] @[31rem]/stage:max-w-[76px] @[31rem]/stage:text-[10px] font-semibold tracking-tight text-white/80 transition-all duration-300">
                 {activePhoneApp}
               </span>
             </div>
           </div>
 
-          <div className="relative mt-2 h-[calc(100%-5.25rem)] overflow-hidden">
+          <div className="relative h-[calc(100%-33cqw)] @[31rem]/stage:mt-2 @[31rem]/stage:h-[calc(100%-5.25rem)] overflow-hidden">
             <div
               className="flex h-full transition-transform duration-500 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${phonePage * 100}%)` }}
@@ -281,7 +318,7 @@ export default function HeroVisual({
               {phonePages.map((page, pageIndex) => (
                 <div
                   key={pageIndex}
-                  className="grid min-w-full self-start grid-cols-3 px-1.5 sm:px-2"
+                  className="grid min-w-full self-start grid-cols-3 @[31rem]/stage:px-2"
                   style={{
                     gridTemplateRows: `repeat(${Math.ceil(page.length / 3)}, minmax(0, 1fr))`,
                     height: `${(Math.ceil(page.length / 3) / 3) * 100}%`,
@@ -297,15 +334,15 @@ export default function HeroVisual({
                           alt=""
                           width={30}
                           height={30}
-                          className="relative h-6 w-6 rounded-lg shadow-sm transition-shadow duration-300 group-hover/phone-icon:shadow-[0_0_14px_rgba(59,130,246,0.18)] sm:h-[30px] sm:w-[30px]"
+                          className="relative size-[min(30px,20cqw)] max-w-none rounded-[26%] @[31rem]/stage:size-[30px] @[31rem]/stage:rounded-lg shadow-sm transition-shadow duration-300 group-hover/phone-icon:shadow-[0_0_14px_rgba(59,130,246,0.18)]"
                         />
                       </span>
                     ) : (
-                      <span className="h-6 w-6" />
+                      <span className="size-[min(30px,20cqw)] @[31rem]/stage:size-[30px]" />
                     );
 
                     const className =
-                      "aspect-square flex items-center justify-center transition-all duration-300 hover:scale-110 hover:drop-shadow-lg active:scale-95 group/phone-icon";
+                      "h-full @[31rem]/stage:h-auto @[31rem]/stage:aspect-square flex items-center justify-center transition-all duration-300 hover:scale-110 hover:drop-shadow-lg active:scale-95 group/phone-icon";
 
                     return c.href ? (
                       <Link
@@ -336,7 +373,7 @@ export default function HeroVisual({
           </div>
 
           {phonePages.length > 1 ? (
-            <div className="absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-1.5">
+            <div className="absolute inset-x-0 bottom-[14cqw] @[31rem]/stage:bottom-6 z-10 flex items-center justify-center gap-1.5">
               {phonePages.map((_, pageIndex) => (
                 <button
                   key={pageIndex}
@@ -347,7 +384,7 @@ export default function HeroVisual({
                     setPhonePage(pageIndex);
                     registerManualNavigation();
                   }}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  className={`relative h-1.5 rounded-full transition-all duration-300 before:absolute before:-inset-x-[3px] before:-inset-y-2 ${
                     phonePage === pageIndex
                       ? "w-4 bg-blue-500 dark:bg-blue-400"
                       : "w-1.5 bg-neutral-300 hover:bg-neutral-400 dark:bg-neutral-700 dark:hover:bg-neutral-600"
@@ -357,7 +394,7 @@ export default function HeroVisual({
             </div>
           ) : null}
 
-          <div className="absolute bottom-2.5 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-neutral-900/70 dark:bg-white/70" />
+          <div className="absolute bottom-[6cqw] left-1/2 h-[3px] w-[38cqw] @[31rem]/stage:bottom-2.5 @[31rem]/stage:h-1 @[31rem]/stage:w-14 -translate-x-1/2 rounded-full bg-neutral-900/70 dark:bg-white/70" />
         </div>
       </div>
     </div>
@@ -366,7 +403,7 @@ export default function HeroVisual({
   return (
     <div className="relative aspect-4/3 w-full group/hero">
       <div className="absolute inset-0 p-4 sm:p-6">
-        <div className="relative h-full w-full rounded-2xl overflow-hidden bg-white/40 dark:bg-neutral-900/40 backdrop-blur-xl ring-1 ring-neutral-200/50 dark:ring-neutral-800/50 shadow-2xl">
+        <div className="@container/stage relative h-full w-full rounded-2xl overflow-hidden bg-white/40 dark:bg-neutral-900/40 backdrop-blur-xl ring-1 ring-neutral-200/50 dark:ring-neutral-800/50 shadow-2xl">
 
           {webModal}
           {macLaptopModal}
